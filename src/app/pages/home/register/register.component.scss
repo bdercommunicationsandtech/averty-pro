@@ -1,0 +1,371 @@
+.register {
+  position: relative;
+  padding: 180px 0;
+  overflow: visible;
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.register-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-section-pattern);
+  z-index: -1;
+}
+
+.register-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ══════ Unified Card ══════ */
+.register-unified-card {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  text-align: center;
+  background: radial-gradient(circle at top right, rgba(80, 116, 255, 0.12), transparent), var(--glass2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.cta-glow-blob {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(80, 116, 255, 0.22) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* ── Close Button (X) ── */
+.form-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  transition: var(--transition-premium);
+  animation: closeBtnAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  &:hover {
+    background: rgba(255, 77, 77, 0.1);
+    border-color: rgba(255, 77, 77, 0.3);
+    color: #ff4d4d;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 16px rgba(255, 77, 77, 0.15);
+  }
+
+  &:active {
+    transform: rotate(90deg) scale(0.95);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+@keyframes closeBtnAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ── CTA Header ── */
+.cta-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.compact {
+    gap: 12px;
+    margin-bottom: 0;
+  }
+}
+
+.register-cta-title {
+  font-family: var(--font);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.register-cta-subtitle {
+  font-size: clamp(16px, 1.8vw, 18px);
+  color: var(--mid);
+  opacity: 0.85;
+  margin: 0;
+}
+
+.register-cta-action-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-premium);
+  box-shadow: var(--shadow-md);
+  margin-top: 4px;
+
+  &:hover {
+    background: var(--blue-d);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* ── Form Reveal Animation ── */
+.register-form-reveal {
+  animation: formSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 1200px;
+  }
+}
+
+/* ── Form Divider Line ── */
+.form-divider {
+  width: 80px;
+  height: 1px;
+  background: var(--border);
+  margin: 40px auto;
+  animation: dividerExpand 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@keyframes dividerExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 80px;
+    opacity: 1;
+  }
+}
+
+/* ── Form Layout ── */
+.register-form-layout {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  animation: formContentFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes formContentFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-side {
+  flex: 1;
+}
+
+.spots-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 136, 0, 0.08);
+  border: 1px solid rgba(255, 136, 0, 0.2);
+  padding: 6px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #ff8800;
+  border-radius: 50%;
+  animation: badgeDotPulse 1.2s infinite alternate ease-in-out;
+  box-shadow: 0 0 8px #ff8800;
+}
+
+.spots-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ff8800;
+  letter-spacing: 0.8px;
+}
+
+@keyframes badgeDotPulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+
+.register-title {
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 16px;
+}
+
+.submit-feedback {
+  margin-top: 16px;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  animation: errorFadeIn 0.2s ease-in-out;
+  text-align: center;
+  
+  &.success {
+    background-color: rgba(34, 166, 85, 0.12);
+    color: #22a655;
+    border: 1px solid rgba(34, 166, 85, 0.2);
+  }
+  
+  &.error {
+    background-color: rgba(255, 77, 77, 0.12);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 77, 77, 0.2);
+  }
+}
+
+@keyframes errorFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Vertical Divider ── */
+.divider {
+  width: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  align-self: stretch;
+}
+
+:host-context([data-colors-mode="dark"]) .divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.social-side {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.social-heading {
+  font-size: 20px;
+  color: var(--dark);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+/* ── Mobile & Tablet Responsiveness ── */
+@media (max-width: 992px) {
+  .register {
+    padding: 100px 0;
+  }
+
+  .register-inner {
+    padding: 0 24px;
+  }
+
+  .register-unified-card {
+    padding: 48px 24px;
+    border-radius: 20px;
+  }
+
+  .register-cta-title {
+    font-size: 26px;
+  }
+
+  .register-cta-subtitle {
+    font-size: 14px;
+  }
+
+  .register-cta-action-btn {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+
+  .register-form-layout {
+    flex-direction: column;
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .form-side, .social-side {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .social-side {
+    align-items: stretch;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    align-self: auto;
+  }
+
+  :host-context([data-colors-mode="dark"]) .divider {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}

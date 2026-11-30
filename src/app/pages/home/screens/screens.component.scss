@@ -1,0 +1,619 @@
+.screens {
+  position: relative;
+  padding: 180px 0;
+  overflow: visible;
+}
+
+.screens-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-section-pattern);
+  z-index: -1;
+}
+
+.screens-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screens-title {
+  font-size: clamp(40px, 5vw, 64px);
+  color: var(--blue);
+  letter-spacing: -2px;
+  text-align: center;
+}
+
+.screens-sub {
+  font-size: 22px;
+  color: var(--dark);
+  margin: 8px auto 14px;
+  text-align: center;
+}
+
+.screens-desc {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.screens-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: 72px auto 0;
+}
+
+.screens-grid.mobile-only {
+  display: none;
+}
+
+/* ── Device Showcase (Desktop) ── */
+.showcase-desktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1020px;
+  margin: 64px auto 0;
+  gap: 64px;
+}
+
+.showcase-tabs {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.showcase-tab {
+  backdrop-filter: blur(8px);
+  background: rgba(20, 20, 25, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px 28px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+
+  /* Ambient radial glow on hover/active */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 10% 50%, currentColor 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .tab-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tab-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+
+  .tab-icon ::ng-deep svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.5;
+  }
+
+  .tab-label {
+    font-family: var(--font);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 4px;
+  }
+
+  .tab-desc {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.5;
+    padding-left: 44px;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateX(6px);
+    background: rgba(20, 20, 25, 0.65);
+    border-color: rgba(255, 255, 255, 0.08);
+    
+    &::before {
+      opacity: 0.06;
+    }
+  }
+
+  &.active {
+    transform: translateX(12px);
+    background: rgba(20, 20, 25, 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    &::before {
+      opacity: 0.12;
+    }
+
+    .tab-desc {
+      color: #eee;
+    }
+    
+    &.color-green { border-color: rgba(34, 166, 85, 0.45); }
+    &.color-caution { border-color: rgba(255, 159, 0, 0.45); }
+    &.color-red { border-color: rgba(208, 0, 0, 0.45); }
+    &.color-black { border-color: rgba(255, 255, 255, 0.25); }
+  }
+}
+
+/* Light mode overrides for tabs */
+:host-context([data-colors-mode="light"]) .showcase-tab {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+
+  .tab-desc {
+    color: #555555;
+  }
+
+  .tab-label {
+    color: var(--dark);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  &.active {
+    /* Light card: white/translucent background with colored border — NO dark bg */
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    border-color: currentColor;
+
+    .tab-desc {
+      color: #333333;
+    }
+
+    .tab-label {
+      color: var(--dark);
+    }
+  }
+}
+
+.showcase-device {
+  flex: 0 0 360px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 620px;
+}
+
+.device-glow-bg {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s;
+  pointer-events: none;
+  z-index: 1;
+
+  &.color-green { background: #22a655; }
+  &.color-caution { background: #ff9f00; }
+  &.color-red { background: #d00000; opacity: 0.28; }
+  &.color-black { background: #000000; opacity: 0.8; }
+}
+
+.phone-showcase-frame {
+  position: relative;
+  width: 280px;
+  height: 560px;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 4px; /* slight radius to soften corners after clip */
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+}
+
+.phone-screen-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    z-index: 5;
+    transform: translateY(0) scale(1.0);
+  }
+}
+
+.swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+  justify-items: center;
+}
+
+.screen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+  background: rgba(20, 20, 25, 0.6);
+  border-radius: 24px;
+  padding: 40px 24px 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  justify-content: space-between;
+  transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s ease, border-color .3s ease, background .3s ease;
+}
+
+/* ── Dark mode hover (default — only for dark bg shadow) ── */
+.screen-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45) !important;
+}
+
+.screen-card:hover::before { opacity: 0.25; }
+
+/* ── Light mode card styles ── */
+:host-context([data-colors-mode="light"]) .screen-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.98);
+    transform: translateY(-8px) !important;
+    /* Reset dark shadow before applying light per-color shadow */
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Per-color glow overrides — declared AFTER the base hover so they win */
+  &.color-green:hover  { border-color: rgba(34, 166, 85, 0.55);  box-shadow: 0 16px 48px rgba(34, 166, 85, 0.20) !important; }
+  &.color-caution:hover { border-color: rgba(255, 159, 0, 0.55); box-shadow: 0 16px 48px rgba(255, 159, 0, 0.20) !important; }
+  &.color-red:hover    { border-color: rgba(208, 0, 0, 0.55);    box-shadow: 0 16px 48px rgba(208, 0, 0, 0.20) !important; }
+  &.color-black:hover  { border-color: rgba(80, 80, 100, 0.40);  box-shadow: 0 16px 48px rgba(80, 80, 100, 0.12) !important; }
+}
+
+/* Glow effect at the top of each card based on its color class */
+.screen-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: radial-gradient(circle at top, currentColor 0%, transparent 70%);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.alert-label {
+  font-family: var(--font);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.alert-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  height: 180px; /* Fixed height to align all cars horizontally */
+  justify-content: center;
+  width: 100%; /* Ensure it spans the card to center its children */
+}
+
+.main-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 20px currentColor);
+}
+
+.main-icon ::ng-deep svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.small-icon-wrapper {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.small-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #a0a0a0;
+}
+
+.small-icon ::ng-deep svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.alert-desc {
+  font-size: 15px;
+  color: #ccc;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Light mode text overrides */
+:host-context([data-colors-mode="light"]) {
+  .alert-desc { color: #444; }
+  .alert-label { color: inherit; }
+  
+  .screen-card::before {
+    opacity: 0.08; /* Softer glow on white cards */
+  }
+  
+  .screen-card:hover::before {
+    opacity: 0.14;
+  }
+
+  .small-icon-wrapper {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Mockup image wrapper — ensures all 4 phone images appear identical in size */
+.screen-mockup-wrap {
+  width: 220px;
+  height: 440px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.screen-mockup {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 -8px 24px rgba(0,0,0,0.4));
+  transition: transform 0.3s ease;
+}
+
+
+/* ── Mobile & Tablet Responsiveness ── */
+@media (max-width: 1200px) {
+  .screen-card {
+    width: 210px;
+    padding: 30px 16px 10px;
+  }
+
+  .swiper-wrapper {
+    gap: 16px;
+  }
+
+  .screen-mockup-wrap {
+    width: 160px;
+    height: 320px;
+  }
+
+  .screen-mockup {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .alert-label {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+
+  .alert-desc {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 991px) {
+  .screens {
+    padding: 60px 0 80px;
+  }
+
+  .screens-inner {
+    padding: 0 24px;
+  }
+
+  /* Adjust showcase for tablet */
+  .showcase-desktop {
+    max-width: 720px;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .showcase-tab {
+    padding: 16px 20px;
+    
+    .tab-label {
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+    
+    .tab-desc {
+      font-size: 13px;
+      padding-left: 36px;
+    }
+
+    .tab-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .showcase-device {
+    flex: 0 0 260px;
+    height: 440px;
+  }
+
+  .phone-showcase-frame {
+    width: 200px;
+    height: 400px;
+  }
+
+  .swiper-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 36px 24px;
+    justify-content: center;
+  }
+
+  .screen-mockup-wrap {
+    width: 160px;
+    height: 320px;
+  }
+
+  .screen-mockup {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .alert-label {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .screens {
+    overflow: hidden;
+  }
+
+  .showcase-desktop {
+    display: none !important;
+  }
+
+  .screens-grid.swiper.mobile-only {
+    display: block !important;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 56px;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* CRITICAL: Override desktop grid so Swiper's flex layout works */
+  .swiper-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    grid-template-columns: none !important;
+    justify-content: flex-start !important;
+    width: 100%;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 280px !important;
+  }
+
+  /* Card keeps its visual size, centered inside the slide */
+  .screen-card {
+    width: 280px;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Override GSAP reveal */
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .screen-mockup-wrap {
+    width: 180px;
+    height: 360px;
+  }
+
+  .screen-mockup {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 576px) {
+}
+
+/* ── Custom Color Scoped Styles ── */
+.color-caution {
+  color: #ff9f00 !important;
+}
+.color-black {
+  color: #8c8c9e !important;
+}
+

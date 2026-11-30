@@ -1,0 +1,109 @@
+.btn-social {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-premium);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ── LOCKED: Google and Apple button styling must remain identical in both Light and Dark modes ── */
+.btn-social--google {
+  background: #4285F4 !important;
+  color: #fff !important;
+  padding: 0;
+  
+  &:hover { background: #357ae8 !important; }
+  
+  .icon-block {
+    background: #fff;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    margin-right: 16px;
+  }
+  
+  .social-text {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 56px;
+  }
+}
+
+.btn-social--apple {
+  background: #fff !important;
+  color: #000 !important;
+  padding: 0; 
+  
+  &:hover { background: #f2f2f2 !important; }
+  
+  .icon-block {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+  }
+  
+  .social-text {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 56px;
+  }
+}
+
+.btn-social--email {
+  background: var(--blue);
+  color: #fff;
+  padding: 0;
+
+  &:hover { background: var(--blue-d); }
+
+  .icon-block {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+  }
+
+  .social-text {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 56px;
+  }
+}
+
+.social-icon {
+  display: inline-block;
+  flex-shrink: 0;
+}

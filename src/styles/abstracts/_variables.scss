@@ -1,0 +1,72 @@
+:root {
+  --blue:   #5074ff;
+  --blue-d: #3a5ce0;
+  --dark:   #121212;
+  --mid:    #2d3748;
+  --muted:  #718096;
+  --glass:  rgba(255, 255, 255, 0.40);
+  --glass2: rgba(255, 255, 255, 0.65);
+  --border: rgba(0, 0, 0, 0.06);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.03);
+  --blue-primary: #5074ff;
+  --blue-secondary: #3a5ce0;
+  --blue-translucent: rgba(80, 116, 255, 0.06);
+  --font:   'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display:'Outfit', sans-serif;
+
+  /* Border Radiuses */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* Premium Shadow system (ambient iOS/SaaS style) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 24px 48px rgba(80, 116, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.02);
+
+  /* Premium Transitions */
+  --transition-premium: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --colors-backgrounds-primary: rgba(255, 255, 255, 1);
+
+  --bg-section-pattern:
+    radial-gradient(ellipse 55% 35% at 85% 40%, rgba(80,116,255,0.06) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 35% at 15% 30%, rgba(34,166,85,0.04)  0%, transparent 65%),
+    radial-gradient(ellipse 50% 30% at 50% 70%, rgba(255,136,0,0.03)  0%, transparent 60%),
+    transparent;
+}
+
+:root[data-colors-mode="light"] {
+  --colors-backgrounds-primary: rgba(255, 255, 255, 1);
+}
+
+:root[data-colors-mode="dark"] {
+  --dark:   #f7fafc;
+  --mid:    #e2e8f0;
+  --muted:  #a0aec0;
+  --glass:  rgba(15, 20, 32, 0.45);
+  --glass2: rgba(15, 20, 32, 0.65);
+  --border: rgba(255, 255, 255, 0.06);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  
+  /* Dark mode shadow overrides */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(80, 116, 255, 0.02);
+  --colors-backgrounds-primary: rgba(10, 12, 18, 1);
+  --bg-section-pattern:
+    radial-gradient(ellipse 55% 35% at 85% 40%, rgba(80,116,255,0.12) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 35% at 15% 30%, rgba(34,166,85,0.08)  0%, transparent 65%),
+    radial-gradient(ellipse 50% 30% at 50% 70%, rgba(255,136,0,0.06)  0%, transparent 60%),
+    transparent;
+}
+
+[data-colors-mode="IC-light"] {
+  --colors-backgrounds-primary: rgba(255, 255, 255, 1);
+}
+
+[data-colors-mode="IC-dark"] {
+  --colors-backgrounds-primary: rgba(0, 0, 0, 1);
+}

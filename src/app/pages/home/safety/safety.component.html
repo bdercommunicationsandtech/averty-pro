@@ -1,0 +1,32 @@
+<!-- ══════ ROAD SAFETY CHALLENGES ══════ -->
+<section class="safety" id="safety">
+  <div class="safety-bg"></div>
+  <div class="safety-inner">
+    <div class="section-header" appReveal>
+      <h2 class="section-title">WHY IT MATTERS</h2>
+      <p class="section-sub">The reality of our roads today</p>
+    </div>
+
+    <div class="safety-grid swiper">
+      <div class="swiper-wrapper">
+        @for (fact of facts(); track fact.title) {
+          <div class="swiper-slide">
+            <app-card [class]="'safety-card ' + fact.colorClass + ' ' + fact.delayClass" appReveal>
+              <div class="safety-card-content">
+                <div class="safety-badge-container">
+                  <div [class]="'safety-icon-badge ' + fact.colorClass">
+                    <lucide-icon [img]="fact.icon" class="safety-card-icon" [class]="fact.colorClass"></lucide-icon>
+                  </div>
+                </div>
+                <span [class]="'safety-highlight ' + fact.colorClass">{{ fact.highlight }}</span>
+                <h3 class="safety-title">{{ fact.title }}</h3>
+                <p class="safety-desc">{{ fact.description }}</p>
+              </div>
+            </app-card>
+          </div>
+        }
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>

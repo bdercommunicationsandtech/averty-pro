@@ -1,0 +1,9 @@
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body, p, span, a, input, textarea, button, select {
+  font-family: var(--font);
+}

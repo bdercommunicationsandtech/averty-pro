@@ -1,0 +1,71 @@
+<!-- ══════ APP SCREENS ══════ -->
+<section class="screens" id="alerts">
+  <div class="screens-bg"></div>
+  <div class="screens-inner">
+    <div class="section-header" appReveal>
+      <h2 class="section-title screens-title">APP SCREENS</h2>
+      <p class="screens-sub">4 ALERT STATES. INSTANT CLARITY.</p>
+      <p class="screens-desc">
+        The app communicates risk through color and distance —
+        a single glance tells drivers exactly what to do.
+      </p>
+    </div>
+    <!-- Desktop Device Showcase (Hidden on Mobile) -->
+    <div class="showcase-desktop" appReveal>
+      <!-- Left: Interactive selector tabs -->
+      <div class="showcase-tabs">
+        @for (screen of screens(); track screen.label; let idx = $index) {
+          <div 
+            [class]="'showcase-tab ' + screen.colorClass + (activeScreenIndex() === idx ? ' active' : '')"
+            (mouseenter)="setScreenIndex(idx)"
+            (click)="setScreenIndex(idx)">
+            <div class="tab-header">
+              <lucide-icon [img]="screen.icon" class="tab-icon" [class]="screen.colorClass"></lucide-icon>
+              <span class="tab-label">{{ screen.label }}</span>
+            </div>
+            <p class="tab-desc">{{ screen.desc }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Right: Phone Display Mockup -->
+      <div class="showcase-device">
+        <div [class]="'device-glow-bg ' + screens()[activeScreenIndex()].colorClass"></div>
+        <div class="phone-showcase-frame">
+          @for (screen of screens(); track screen.label; let idx = $index) {
+            <img 
+              [src]="screen.mockup" 
+              [alt]="screen.desc"
+              [class]="'phone-screen-img ' + screen.colorClass + (activeScreenIndex() === idx ? ' visible' : '')">
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Swiper Grid (Hidden on Desktop) -->
+    <div class="screens-grid swiper mobile-only">
+      <div class="swiper-wrapper">
+        @for (screen of screens(); track screen.label) {
+          <div class="swiper-slide">
+            <div [class]="'screen-card ' + screen.colorClass">
+              <p [class]="'alert-label ' + screen.colorClass">{{ screen.label }}</p>
+              
+              <div class="alert-icons">
+                <lucide-icon [img]="screen.icon" class="main-icon" [class]="screen.colorClass"></lucide-icon>
+                <div class="small-icon-wrapper">
+                  <lucide-icon [img]="carIcon" class="small-icon"></lucide-icon>
+                </div>
+              </div>
+
+              <p class="alert-desc">{{ screen.desc }}</p>
+              <div class="screen-mockup-wrap">
+                <img class="screen-mockup" [src]="screen.mockup" [alt]="screen.desc">
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>

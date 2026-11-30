@@ -1,0 +1,111 @@
+/* ── Global Button Component Styles ── */
+
+.btn-access {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-premium);
+  white-space: nowrap;
+  position: relative;
+}
+
+.btn-access:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  filter: brightness(1.05);
+}
+
+.btn-access:active {
+  transform: translateY(0);
+}
+
+.btn-demo {
+  padding: 16px 40px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-premium);
+  position: relative;
+}
+
+.btn-demo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  filter: brightness(1.05);
+}
+
+.btn-demo:active {
+  transform: translateY(-1px);
+}
+
+.btn-register {
+  padding: 14px 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-premium);
+  margin-top: 8px;
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  filter: brightness(1.05);
+}
+
+.btn-register:active {
+  transform: translateY(0);
+}
+
+.btn-social-outline {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--colors-backgrounds-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-premium);
+}
+
+.btn-social-outline:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-social-outline:active {
+  transform: translateY(0);
+}
+
+.btn-social-outline:disabled,
+.btn-register:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}

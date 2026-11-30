@@ -1,0 +1,881 @@
+.stats {
+  position: relative;
+  padding: 180px 0;
+  overflow: hidden; /* Clip blobs */
+}
+
+.stats-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(91, 140, 255, 0.08) 0%, transparent 50%), var(--bg-section-pattern);
+  z-index: -1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* ── Blur Blobs ── */
+.stats-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.stats-blob-left {
+  left: -5%;
+  top: 10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #5b8cff, #00d9ff);
+  opacity: 0.12;
+  filter: blur(100px); /* 80-120 px */
+}
+
+.stats-blob-center {
+  left: 30%;
+  top: 25%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #6C63FF, #ff7a18);
+  opacity: 0.14;
+  filter: blur(110px); /* 80-120 px */
+}
+
+.stats-blob-right {
+  right: -5%;
+  bottom: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #00D9FF, #5b8cff);
+  opacity: 0.1;
+  filter: blur(90px); /* 80-120 px */
+}
+
+.stats-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ── Section Header ── */
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #5B8CFF;
+  background: rgba(91, 140, 255, 0.1);
+  border: 1px solid rgba(91, 140, 255, 0.2);
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font);
+  font-size: clamp(32px, 4vw, 48px); /* Section Title: 48px */
+  font-weight: 500;
+  color: var(--dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: clamp(18px, 2vw, 22px); /* Subtitle: 22px */
+  color: var(--mid);
+  opacity: 0.85;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.stats-scroll-container-wrapper {
+  width: 100%;
+  position: relative;
+  display: block;
+}
+
+/* ── Horizontal Scroll Container with Snap ── */
+.stats-grid {
+  display: flex;
+  width: 100%;
+  gap: 48px; /* Extra spacious gap for 1200px cards */
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; /* Snap horizontally */
+  padding: 16px 48px 24px; /* Space for hover transitions and scrollbar */
+  margin: 0 -48px; /* Bleed scroll container to edges of screen */
+  scroll-padding: 0 48px;
+  
+  /* Hide standard scrollbar on Firefox & IE */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 141, 255, 0.25) transparent;
+  -ms-overflow-style: none;
+ 
+  /* Custom Webkit scrollbar (Chrome, Safari, Edge) */
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 0 48px; /* Matches screen margins */
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(124, 141, 255, 0.2);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 141, 255, 0.45);
+  }
+}
+ 
+/* ── Cards Structure ── */
+.stat-card {
+  flex: 0 0 1200px; /* Massive 1200px width on desktop */
+  width: 1200px;
+  min-height: 480px; /* Slightly taller for proportional look with 1200px width */
+  scroll-snap-align: center; /* Snap element to center of container */
+  scroll-snap-stop: always;
+  
+  backdrop-filter: blur(8px);
+  background: var(--glass2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 56px;
+  align-items: center;
+  text-align: left;
+  
+  transition: var(--transition-premium);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(91, 140, 255, 0.3);
+}
+
+/* Highlighted Focal Card */
+.stat-card.highlighted {
+  border: 1px solid #3B82F6 !important;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.3) !important;
+  background: rgba(30, 37, 56, 0.82) !important;
+}
+
+:host-context([data-colors-mode="light"]) .stat-card.highlighted {
+  border: 1px solid #3B82F6 !important;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.18) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Card Info Side */
+.card-info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Card Header */
+.card-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.card-header-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(91, 140, 255, 0.1);
+  font-size: 16px;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+}
+
+.stat-card:hover .card-icon {
+  transform: scale(1.15) rotate(5deg);
+  background: rgba(91, 140, 255, 0.2);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.card-value {
+  font-size: clamp(48px, 5vw, 56px); /* 48-56px dynamic sizing */
+  font-weight: 700;
+  color: #5B8CFF; /* Dynamic blue color */
+  line-height: 1;
+}
+
+/* Card Body Content */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-description {
+  font-size: 18px; /* SaaS Text style */
+  color: var(--dark);
+  opacity: 0.85;
+  line-height: 1.6;
+  
+  strong {
+    color: var(--dark);
+    font-weight: 600;
+  }
+}
+
+:host-context([data-colors-mode="light"]) .card-description {
+  opacity: 0.95;
+}
+
+.card-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.45;
+    
+    strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+    
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #3B82F6;
+      font-size: 15px;
+      line-height: 1;
+    }
+  }
+}
+
+.color-red .card-highlights li::before {
+  color: #ff4d4d;
+}
+
+.color-orange .card-highlights li::before {
+  color: #FF8800;
+}
+
+.color-green .card-highlights li::before {
+  color: #22A655;
+}
+
+/* Card Chart Side */
+.card-chart-side {
+  width: 100%;
+  height: 280px; /* Increased SVG height space on desktop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── SVG Chart Elements ── */
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  
+  /* Constrain charting dimensions in wide cards to keep them elegant */
+  &.radial-chart {
+    max-width: 280px;
+  }
+  &.bar-chart, &.area-chart, &.risk-chart {
+    max-width: 620px;
+  }
+}
+
+/* Gridlines */
+.chart-gridlines line {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+  stroke-dasharray: 2 4; /* Precision engineering grid */
+  
+  &.baseline {
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-dasharray: none;
+  }
+}
+
+:host-context([data-colors-mode="light"]) .chart-gridlines line {
+  stroke: rgba(0, 0, 0, 0.05);
+  
+  &.baseline {
+    stroke: rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Axis Labels */
+.chart-labels text {
+  font-family: var(--font);
+  font-size: 10px;
+  fill: var(--muted);
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* Donut Scanner Radar Dots */
+.chart-radial-dashes {
+  fill: transparent;
+  stroke: rgba(124, 141, 255, 0.12);
+  stroke-width: 1px;
+  stroke-dasharray: 2 6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarRotate 25s linear infinite;
+}
+
+:host-context([data-colors-mode="light"]) .chart-radial-dashes {
+  stroke: rgba(124, 141, 255, 0.25);
+}
+
+/* Radial Donut Progress Chart */
+.chart-radial-track {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 10;
+}
+
+:host-context([data-colors-mode="light"]) .chart-radial-track {
+  stroke: rgba(0, 0, 0, 0.04);
+}
+
+.chart-radial-progress {
+  fill: transparent;
+  stroke-width: 12;
+  stroke-dasharray: 471.2;
+  stroke-dashoffset: 471.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  
+  &.red {
+    --target-offset: 94.24; /* 80% of circumference (471.2 * 0.2) */
+    animation: donutDraw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+  }
+}
+
+.chart-inner-val {
+  font-family: var(--font);
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--dark);
+}
+
+.chart-inner-lbl {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Bar Chart */
+.bar-other {
+  transition: fill-opacity 0.25s ease, transform 0.25s ease;
+  fill-opacity: 0.85;
+  transform-origin: bottom;
+  
+  &:hover {
+    fill-opacity: 1;
+  }
+}
+
+.bar-active {
+  stroke: rgba(96, 165, 250, 0.2);
+  stroke-width: 1;
+  animation: activeBarPulse 3s infinite ease-in-out;
+}
+
+/* Floating labels on bars */
+.bar-val-lbl {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--muted);
+  opacity: 0;
+  animation: barLabelFadeIn 0.8s ease forwards 0.8s;
+  
+  &.highlighted {
+    fill: #60A5FA;
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+/* Area Chart Line & Path */
+.chart-line-path {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  
+  &.orange {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: drawAreaLine 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+  }
+  
+  &.dash {
+    stroke-dasharray: 3 4;
+    stroke: rgba(255, 255, 255, 0.15);
+  }
+}
+
+:host-context([data-colors-mode="light"]) .chart-line-path.dash {
+  stroke: rgba(0, 0, 0, 0.15);
+}
+
+.chart-point {
+  stroke-width: 2;
+  transition: r 0.2s ease;
+  
+  &.orange-sub {
+    fill: #0b0d18;
+    stroke: #FF8800;
+    opacity: 0;
+    animation: fadeInDot 0.6s ease forwards 1.2s;
+  }
+  
+  &.active-peak {
+    opacity: 0;
+    animation: fadeInDot 0.6s ease forwards 1.6s;
+  }
+  
+  &.red {
+    fill: #d00000;
+    stroke: #0b0d18;
+    filter: drop-shadow(0 0 5px #d00000);
+  }
+}
+
+:host-context([data-colors-mode="light"]) .chart-point {
+  &.orange-sub {
+    fill: #ffffff;
+  }
+  &.active-peak {
+    stroke: #ffffff;
+  }
+  &.red {
+    stroke: #ffffff;
+  }
+}
+
+/* Glowing Pulsing Ripple Circle */
+.chart-point-pulse {
+  fill: transparent;
+  stroke: #FF8800;
+  stroke-width: 1.5px;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: hazardRipple 2.5s infinite ease-out 1.8s;
+}
+
+/* Spline Data Point Labels */
+.chart-pt-lbl {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--muted);
+  opacity: 0;
+  animation: fadeInLabel 0.6s ease forwards 1.4s;
+  
+  &.active-lbl {
+    fill: #FF8800;
+    font-size: 11px;
+    font-weight: 700;
+    animation: fadeInLabel 0.6s ease forwards 1.8s;
+  }
+}
+
+/* Risk Steps Chart */
+.risk-step rect {
+  stroke-width: 1;
+  transition: fill-opacity 0.25s ease;
+}
+
+.risk-step text {
+  font-family: var(--font);
+  font-size: 10px;
+  fill: var(--muted);
+  font-weight: 500;
+}
+
+.risk-arrow {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  
+  &.highlighted {
+    animation: animateArrowDashes 1.2s linear infinite;
+  }
+}
+
+:host-context([data-colors-mode="light"]) .risk-arrow {
+  stroke: rgba(0, 0, 0, 0.08);
+}
+
+.risk-step.step-danger.active rect {
+  stroke: #ef4444;
+  stroke-width: 1.5;
+  animation: dangerBlockPulse 2.5s infinite ease-in-out;
+}
+
+.risk-step.step-danger.active text {
+  fill: #ffffff;
+  font-weight: 600;
+}
+
+.chart-risk-label {
+  font-family: var(--font);
+  font-size: 10px;
+  fill: #ff4d4d;
+  font-weight: 600;
+}
+
+/* ── Upgraded Keyframe Animations ── */
+
+@keyframes radarRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes donutDraw {
+  from {
+    stroke-dashoffset: 471.2;
+  }
+  to {
+    stroke-dashoffset: var(--target-offset, 268.6);
+  }
+}
+
+@keyframes activeBarPulse {
+  0%, 100% {
+    fill-opacity: 0.95;
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5));
+  }
+  50% {
+    fill-opacity: 0.75;
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.9));
+  }
+}
+
+@keyframes barLabelFadeIn {
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes drawAreaLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeInDot {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInLabel {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hazardRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+    stroke-width: 3px;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+    stroke-width: 0.5px;
+  }
+}
+
+@keyframes animateArrowDashes {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+@keyframes dangerBlockPulse {
+  0%, 100% {
+    fill-opacity: 0.9;
+    stroke-opacity: 0.6;
+  }
+  50% {
+    fill-opacity: 0.7;
+    stroke-opacity: 1;
+  }
+}
+
+/* ── Responsive Viewports ── */
+
+/* Large Tablets & Standard Desktop scaling margins */
+@media (max-width: 1380px) {
+  .stats-inner {
+    padding: 0 32px;
+  }
+  
+  .stats-grid {
+    padding: 16px 32px 24px;
+    margin: 0 -32px;
+    scroll-padding: 0 32px;
+    
+    &::-webkit-scrollbar-track {
+      margin: 0 32px;
+    }
+  }
+  
+  .stat-card {
+    flex: 0 0 980px; /* Scale slightly to 980px on standard screens */
+    width: 980px;
+    padding: 40px 48px;
+    gap: 40px;
+    min-height: 460px;
+  }
+}
+
+/* Medium Tablets & Small Desktops (Width 768px to 1080px) - Collapse to Single Column */
+@media (max-width: 1080px) {
+  .stats-inner {
+    padding: 0 24px;
+  }
+  
+  .stats-grid {
+    padding: 16px 24px 20px;
+    margin: 0 -24px;
+    scroll-padding: 0 24px;
+    gap: 24px;
+    
+    &::-webkit-scrollbar-track {
+      margin: 0 24px;
+    }
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 32px;
+    flex: 0 0 780px;
+    width: 780px;
+    min-height: auto;
+    padding: 40px 36px;
+    
+    .card-chart-side {
+      height: 240px;
+    }
+  }
+}
+
+/* Small Tablets / Large Mobile (Width 576px to 840px) */
+@media (max-width: 840px) {
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 28px;
+    flex: 0 0 600px;
+    width: 600px;
+    min-height: auto;
+    padding: 36px 28px;
+    
+    .card-chart-side {
+      height: 220px;
+    }
+  }
+}
+
+/* Mobile Devices (Width under 640px) */
+@media (max-width: 640px) {
+  .stats {
+    padding: 60px 0;
+  }
+
+  .stats-inner {
+    padding: 0 20px;
+  }
+
+  .stats-grid {
+    padding: 16px 20px 16px;
+    margin: 0 -20px;
+    scroll-padding: 0 20px;
+    gap: 16px;
+    
+    &::-webkit-scrollbar-track {
+      margin: 0 20px;
+    }
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+    flex: 0 0 88vw;
+    width: 88vw;
+    max-width: 460px;
+    min-height: auto;
+    padding: 28px 20px;
+    
+    .card-value {
+      font-size: 36px; /* Scale value size down for mobile */
+    }
+    
+    .card-description {
+      font-size: 13.5px;
+    }
+    
+    .card-chart-side {
+      height: 200px;
+    }
+
+    .chart-svg {
+      max-width: 100%;
+    }
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Small Mobile Screen Sizes (Width under 400px) */
+@media (max-width: 400px) {
+  .stat-card {
+    flex: 0 0 90vw;
+    width: 90vw;
+    padding: 24px 16px;
+    gap: 20px;
+    
+    .card-value {
+      font-size: 32px;
+    }
+    
+    .card-chart-side {
+      height: 180px;
+    }
+  }
+}
+
+/* ── Stats Scroll Navigation Row ── */
+.stats-scroll-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+  width: 100%;
+}
+
+.stats-scroll-hint {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mid);
+  opacity: 0.5;
+  user-select: none;
+}
+
+.stats-scroll-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--glass2);
+  border: 1px solid var(--border);
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  flex-shrink: 0;
+
+  &:hover {
+    background: #5B8CFF;
+    color: #ffffff;
+    border-color: #5B8CFF;
+    transform: scale(1.12);
+    box-shadow: 0 10px 25px rgba(91, 140, 255, 0.4);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Hide navigation row on mobile/tablet where touch swiping is natural */
+@media (max-width: 1080px) {
+  .stats-scroll-nav {
+    display: none;
+  }
+}
+

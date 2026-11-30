@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px;
+  transition: var(--transition-premium);
+
+  &.hoverable:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(80, 116, 255, 0.2);
+  }
+}
+
+:host-context([data-colors-mode="dark"]) {
+  &.hoverable:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}

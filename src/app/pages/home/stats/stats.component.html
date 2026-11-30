@@ -1,0 +1,350 @@
+<!-- ══════ STATS ══════ -->
+<section class="stats" id="features">
+  <div class="stats-bg"></div>
+
+  <!-- Background Glow Blobs -->
+  <div class="stats-blob stats-blob-left"></div>
+  <div class="stats-blob stats-blob-center"></div>
+  <div class="stats-blob stats-blob-right"></div>
+
+  <div class="stats-inner">
+    
+    <!-- Section Header -->
+    <div class="section-header" appReveal>
+      <span class="section-badge">Averty Impact</span>
+      <h2 class="section-title">Real-Time Metrics</h2>
+      <p class="section-desc">Key data reflecting how Averty prevents accidents and improves overall highway safety.</p>
+    </div>
+
+    <!-- Horizontal Scroll Container -->
+    <div class="stats-scroll-container-wrapper">
+      <div class="stats-grid">
+
+      <!-- Card 1: Crashes Prevented (Radial Chart) -->
+      <div class="stat-card color-red" appReveal>
+        <div class="card-info-side">
+          <div class="card-header">
+            <div class="card-header-top">
+              <div class="card-icon">
+                <lucide-icon [img]="mapPinnedIcon" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+              </div>
+              <span class="card-title">Crashes Prevented</span>
+            </div>
+            <h3 class="card-value"><span class="stat-counter" data-target="80" data-suffix="%">0</span></h3>
+          </div>
+          <div class="card-body">
+            <p class="card-description">
+              Safety studies confirm that giving a driver just 2.0 seconds of early warning avoids 80% of highway rear-end collisions. Averty provides that vital reaction cushion.
+            </p>
+            <ul class="card-highlights">
+              <li><strong>Reaction Cushion:</strong> Adds 200+ feet of braking distance at highway speeds.</li>
+              <li><strong>Collision Prevention:</strong> Avoids sudden queue compression waves.</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="card-chart-side">
+          <!-- SVG Radial Chart -->
+          <svg viewBox="0 0 200 200" class="chart-svg radial-chart">
+            <defs>
+              <linearGradient id="donutRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF3B30" />
+                <stop offset="100%" stop-color="#FF9500" />
+              </linearGradient>
+              <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF3B30" flood-opacity="0.5" />
+              </filter>
+            </defs>
+            <circle cx="100" cy="100" r="75" class="chart-radial-track" />
+            <!-- Radar scan dashes overlay -->
+            <circle cx="100" cy="100" r="82" class="chart-radial-dashes" />
+            <circle cx="100" cy="100" r="75" class="chart-radial-progress red" stroke="url(#donutRedGrad)" stroke-dasharray="471.2" stroke-dashoffset="94.24" stroke-linecap="round" filter="url(#redGlow)" />
+            <text x="100" y="96" text-anchor="middle" class="chart-inner-val stat-counter" data-target="80" data-suffix="%">0</text>
+            <text x="100" y="128" text-anchor="middle" class="chart-inner-lbl">Prevented</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2: Monitoring (Bar Chart) -->
+      <div class="stat-card color-blue" appReveal>
+        <div class="card-info-side">
+          <div class="card-header">
+            <div class="card-header-top">
+              <div class="card-icon">
+                <lucide-icon [img]="clockIcon" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+              </div>
+              <span class="card-title">Monitoring</span>
+            </div>
+            <h3 class="card-value"><span class="stat-counter" data-target="24" data-suffix="/7">0</span></h3>
+          </div>
+          <div class="card-body">
+            <p class="card-description">
+              Averty runs continuous, automated monitoring across highway networks. Speeding and Aggressive Driving contribute heavily to freeway fatalities, so we keep watch round-the-clock.
+            </p>
+            <ul class="card-highlights">
+              <li><strong>Always Active:</strong> 24 hours a day, 7 days a week, with no downtime.</li>
+              <li><strong>Autonomous:</strong> Detection engine runs fully in the background.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-chart-side">
+          <!-- SVG Bar Chart -->
+          <svg viewBox="0 0 300 200" class="chart-svg bar-chart">
+            <defs>
+              <linearGradient id="barGPSGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#2a303e" />
+                <stop offset="100%" stop-color="#4a5568" />
+              </linearGradient>
+              <linearGradient id="barCellGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#3b4d70" />
+                <stop offset="100%" stop-color="#5a709c" />
+              </linearGradient>
+              <linearGradient id="barAvertyGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#1E3A8A" />
+                <stop offset="50%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#60A5FA" />
+              </linearGradient>
+              <filter id="blueGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#3B82F6" flood-opacity="0.6" />
+              </filter>
+            </defs>
+
+            <g class="chart-gridlines">
+              <line x1="40" y1="40" x2="280" y2="40" />
+              <line x1="40" y1="90" x2="280" y2="90" />
+              <line x1="40" y1="140" x2="280" y2="140" />
+              <line x1="40" y1="170" x2="280" y2="170" class="baseline" />
+            </g>
+
+            <g class="chart-labels Y-axis">
+              <text x="30" y="45" text-anchor="end">24h</text>
+              <text x="30" y="95" text-anchor="end">12h</text>
+              <text x="30" y="145" text-anchor="end">4h</text>
+              <text x="30" y="175" text-anchor="end">0</text>
+            </g>
+
+            <g class="chart-bars">
+              <!-- Other Apps -->
+              <rect x="65" y="110" width="28" height="60" rx="6" fill="url(#barGPSGrad)" class="bar-other" />
+              <!-- Manual Reports -->
+              <rect x="135" y="90" width="28" height="80" rx="6" fill="url(#barCellGrad)" class="bar-other" />
+              <!-- Averty -->
+              <rect x="205" y="40" width="28" height="130" rx="6" fill="url(#barAvertyGrad)" class="bar-active" filter="url(#blueGlow)" />
+            </g>
+
+            <!-- Floating Values on top of bars -->
+            <g class="chart-bar-values">
+              <text x="79" y="102" text-anchor="middle" class="bar-val-lbl">8h/5</text>
+              <text x="149" y="82" text-anchor="middle" class="bar-val-lbl">12h/7</text>
+              <text x="219" y="32" text-anchor="middle" class="bar-val-lbl highlighted">24/7</text>
+            </g>
+
+            <g class="chart-labels X-axis">
+              <text x="79" y="192" text-anchor="middle">Manual</text>
+              <text x="149" y="192" text-anchor="middle">Standard</text>
+              <text x="219" y="192" text-anchor="middle">Averty</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 3: Road Incidents Tracked (Area Chart) -->
+      <div class="stat-card color-orange" appReveal>
+        <div class="card-info-side">
+          <div class="card-header">
+            <div class="card-header-top">
+              <div class="card-icon">
+                <lucide-icon [img]="carFrontIcon" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+              </div>
+              <span class="card-title">Road Incidents Tracked</span>
+            </div>
+            <h3 class="card-value"><span class="stat-counter" data-target="50" data-suffix="+">0</span></h3>
+          </div>
+          <div class="card-body">
+            <p class="card-description">
+              Averty tracks and logs highway accidents, construction blockages, and sudden back-ups in real time. We warn you about obstacles before they are in your line of sight.
+            </p>
+            <ul class="card-highlights">
+              <li><strong>Accident Tracking:</strong> Immediate logging of collisions and sudden decelerations.</li>
+              <li><strong>Highway Safety:</strong> Avoid pileups by receiving notifications way ahead.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-chart-side">
+          <!-- SVG Area Chart -->
+          <svg viewBox="0 0 300 200" class="chart-svg area-chart">
+            <defs>
+              <linearGradient id="areaGradStatsScrollUpgrade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF8800" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#FF8800" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="lineOrangeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FF8800" />
+                <stop offset="100%" stop-color="#FF3300" />
+              </linearGradient>
+              <filter id="orangeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#FF5500" flood-opacity="0.8" />
+              </filter>
+            </defs>
+
+            <g class="chart-gridlines">
+              <line x1="40" y1="40" x2="280" y2="40" />
+              <line x1="40" y1="90" x2="280" y2="90" />
+              <line x1="40" y1="140" x2="280" y2="140" />
+              <line x1="40" y1="170" x2="280" y2="170" class="baseline" />
+            </g>
+
+            <g class="chart-labels Y-axis">
+              <text x="30" y="45" text-anchor="end">60</text>
+              <text x="30" y="95" text-anchor="end">30</text>
+              <text x="30" y="145" text-anchor="end">15</text>
+              <text x="30" y="175" text-anchor="end">0</text>
+            </g>
+
+            <!-- Area Fill -->
+            <path d="M 40 170 C 90 160, 140 115, 200 90 C 240 70, 260 50, 280 40 L 280 170 Z" fill="url(#areaGradStatsScrollUpgrade)" />
+
+            <!-- Line Path -->
+            <path d="M 40 170 C 90 160, 140 115, 200 90 C 240 70, 260 50, 280 40" fill="none" stroke="url(#lineOrangeGrad)" class="chart-line-path orange" />
+
+            <!-- Sub data points -->
+            <circle cx="160" cy="105" r="4.5" class="chart-point orange-sub" />
+            <text x="160" y="93" text-anchor="middle" class="chart-pt-lbl">25</text>
+
+            <!-- Main data point dot with double glow ring -->
+            <g transform="translate(280, 40)">
+              <circle cx="0" cy="0" r="10" class="chart-point-pulse" />
+              <circle cx="0" cy="0" r="5" class="chart-point orange active-peak" filter="url(#orangeGlow)" />
+              <text x="0" y="-14" text-anchor="middle" class="chart-pt-lbl active-lbl">50+</text>
+            </g>
+
+            <g class="chart-labels X-axis">
+              <text x="40" y="192" text-anchor="middle">Mar</text>
+              <text x="160" y="192" text-anchor="middle">Apr</text>
+              <text x="280" y="192" text-anchor="middle">May</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 4: Detection Accuracy (Step-Block Chart) -->
+      <div class="stat-card color-green" appReveal>
+        <div class="card-info-side">
+          <div class="card-header">
+            <div class="card-header-top">
+              <div class="card-icon">
+                <lucide-icon [img]="alertIcon" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+              </div>
+              <span class="card-title">Detection Accuracy</span>
+            </div>
+            <h3 class="card-value"><span class="stat-counter" data-target="98" data-suffix="%">0</span></h3>
+          </div>
+          <div class="card-body">
+            <p class="card-description">
+              We achieve high precision in safety detection, filtering out false alerts. Ensuring drivers receive warnings early helps prevent severe highway hazards.
+            </p>
+            <ul class="card-highlights">
+              <li><strong>High Precision:</strong> 98% detection success rate on active expressways.</li>
+              <li><strong>Smart Filtering:</strong> Filters out non-critical vehicle decelerations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-chart-side">
+          <!-- SVG Risk Blocks Chart -->
+          <svg viewBox="0 0 300 200" class="chart-svg risk-chart">
+            <defs>
+              <linearGradient id="normalGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#123d24" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#22c55e" stop-opacity="0.3" />
+              </linearGradient>
+              <linearGradient id="cautionGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#3e320f" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#eab308" stop-opacity="0.3" />
+              </linearGradient>
+              <linearGradient id="warningGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#4c250f" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0.3" />
+              </linearGradient>
+              <linearGradient id="dangerGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#b91c1c" />
+              </linearGradient>
+              <filter id="dangerGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feComponentTransfer in="blur" result="glow">
+                  <feFuncA type="linear" slope="1.8" />
+                </feComponentTransfer>
+                <feMerge>
+                  <feMergeNode in="glow" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <g class="risk-blocks" transform="translate(30, 45)">
+              <!-- Normal -->
+              <g class="risk-step step-normal">
+                <rect x="0" y="40" width="52" height="40" rx="8" fill="url(#normalGrad)" />
+                <text x="26" y="98" text-anchor="middle">Normal</text>
+              </g>
+              
+              <!-- Chevron 1 -->
+              <path d="M 54 60 L 58 60" class="risk-arrow" />
+
+              <!-- Caution -->
+              <g class="risk-step step-caution">
+                <rect x="60" y="28" width="52" height="52" rx="8" fill="url(#cautionGrad)" />
+                <text x="86" y="98" text-anchor="middle">Caution</text>
+              </g>
+
+              <!-- Chevron 2 -->
+              <path d="M 114 54 L 118 54" class="risk-arrow" />
+
+              <!-- Warning -->
+              <g class="risk-step step-warning">
+                <rect x="120" y="16" width="52" height="64" rx="8" fill="url(#warningGrad)" />
+                <text x="146" y="98" text-anchor="middle">Warning</text>
+              </g>
+
+              <!-- Chevron 3 -->
+              <path d="M 174 48 L 178 48" class="risk-arrow highlighted" />
+
+              <!-- Danger -->
+              <g class="risk-step step-danger active" filter="url(#dangerGlow)">
+                <rect x="180" y="0" width="52" height="80" rx="8" fill="url(#dangerGrad)" />
+                <text x="206" y="98" text-anchor="middle">Danger</text>
+                
+                <!-- Small white exclamation badge inside Danger -->
+                <circle cx="206" cy="24" r="7" fill="#ffffff" />
+                <text x="206" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#b91c1c">!</text>
+              </g>
+            </g>
+
+            <!-- Dotted Threshold Line -->
+            <path d="M 30 160 C 90 150, 150 125, 210 100" fill="none" class="chart-line-path dash" />
+            <circle cx="210" cy="100" r="4.5" class="chart-point red" />
+            <text x="220" y="104" class="chart-risk-label">Trigger Point</text>
+          </svg>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- Scroll navigation row -->
+      <div class="stats-scroll-nav">
+        <button class="stats-scroll-btn left" (click)="scrollStats('left')" aria-label="Scroll left">
+          <lucide-icon [img]="chevronLeftIcon" [size]="20" [strokeWidth]="2.5"></lucide-icon>
+        </button>
+        <span class="stats-scroll-hint">scroll cards</span>
+        <button class="stats-scroll-btn right" (click)="scrollStats('right')" aria-label="Scroll right">
+          <lucide-icon [img]="chevronRightIcon" [size]="20" [strokeWidth]="2.5"></lucide-icon>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
