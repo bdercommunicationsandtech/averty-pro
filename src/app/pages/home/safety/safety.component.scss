@@ -386,6 +386,10 @@
 }
 
 @media (max-width: 991px) {
+  .safety-inner {
+    padding: 0 24px;
+  }
+
   .swiper-wrapper {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -394,6 +398,11 @@
   .safety-card {
     min-height: 300px;
     padding: 24px 20px;
+  }
+
+  .section-title {
+    white-space: normal;
+    letter-spacing: 1px;
   }
 
   .title-line {
@@ -407,12 +416,24 @@
     padding: 100px 0 72px;
   }
 
+  .safety-inner {
+    padding: 0 16px;
+  }
+
   .section-title-row {
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 7vw, 32px);
+    white-space: normal;
+    letter-spacing: 1px;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .title-line {
-    max-width: 40px;
+    display: none;
   }
 
   .safety-grid.swiper {
@@ -432,20 +453,34 @@
   .swiper-slide {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     height: auto;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .safety-card {
-    width: 280px;
-    max-width: 100%;
+    width: 100%;
+    max-width: min(280px, 100%);
     margin: 0 auto;
+    min-width: 0;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
   }
 
+  .safety-card-content {
+    min-width: 0;
+  }
+
+  .safety-highlight,
+  .safety-desc {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
   .safety-footer {
     margin-top: 40px;
+    padding: 0 8px;
   }
 }

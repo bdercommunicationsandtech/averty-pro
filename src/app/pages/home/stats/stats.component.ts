@@ -11,6 +11,7 @@ import {
 } from 'lucide-angular';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -19,7 +20,7 @@ if (typeof window !== 'undefined') {
 @Component({
   selector: 'app-stats',
   standalone: true,
-  imports: [CommonModule, RevealDirective, LucideAngularModule],
+  imports: [CommonModule, RevealDirective, LucideAngularModule, TranslatePipe],
   templateUrl: './stats.component.html',
   styleUrl: './stats.component.scss'
 })

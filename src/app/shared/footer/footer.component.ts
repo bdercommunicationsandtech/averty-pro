@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import {
@@ -9,15 +9,19 @@ import {
   ArrowRight,
   Mail
 } from 'lucide-angular';
+import { LanguageService } from '../../core/services/language.service';
+import { TranslatePipe } from '../pipes/translate.pipe';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RevealDirective, LucideAngularModule],
+  imports: [CommonModule, RevealDirective, LucideAngularModule, TranslatePipe],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
+  private language = inject(LanguageService);
+
   readonly boxIcon = Box;
   readonly bookIcon = BookOpen;
   readonly usersIcon = Users;
@@ -26,19 +30,27 @@ export class FooterComponent {
 
   currentYear = new Date().getFullYear();
 
-  productLinks = [
-    { label: 'Features', href: '#safety' },
-    { label: 'How It Works', href: '#hiw' },
-    { label: 'App Screens', href: '#screens' },
-    { label: 'Stats', href: '#stats' }
-  ];
+  productLinks = computed(() => {
+    this.language.lang();
+    const t = (key: string) => this.language.t(key);
+    return [
+      { label: t('footer.features'), href: '#safety' },
+      { label: t('footer.how'), href: '#how-it-works' },
+      { label: t('footer.screens'), href: '#alerts' },
+      { label: t('footer.stats'), href: '#features' }
+    ];
+  });
 
-  resourceLinks = [
-    { label: 'Documentation', href: '#' },
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Support', href: '#' }
-  ];
+  resourceLinks = computed(() => {
+    this.language.lang();
+    const t = (key: string) => this.language.t(key);
+    return [
+      { label: t('footer.docs'), href: '#' },
+      { label: t('footer.privacy'), href: '#' },
+      { label: t('footer.terms'), href: '#' },
+      { label: t('footer.support'), href: '#' }
+    ];
+  });
 
   connectLinks = [
     {

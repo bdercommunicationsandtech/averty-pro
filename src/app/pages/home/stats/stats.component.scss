@@ -439,12 +439,21 @@
 }
 
 @media (max-width: 560px) {
-  .stats { padding: 100px 0 80px; }
-  .stats-inner { padding: 0 20px; }
+  .stats {
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+  .stats-inner { padding: 0 16px; }
+  .section-title {
+    font-size: clamp(24px, 7vw, 30px);
+  }
   .stats-road { display: none; }
   .stats-grid { grid-template-columns: 1fr; }
   .stat-card {
     min-height: auto;
     &:hover { transform: none; }
+  }
+  .stat-pill {
+    white-space: normal;
   }
 }

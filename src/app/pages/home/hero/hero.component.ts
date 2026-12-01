@@ -1,14 +1,16 @@
-import { Component, AfterViewInit, OnDestroy, ElementRef, inject, PLATFORM_ID, computed } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, inject, PLATFORM_ID, computed, signal } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { gsap } from 'gsap';
 import { ThemeService } from '../../../core/services/theme.service';
+import { LanguageService } from '../../../core/services/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, ModalComponent],
+  imports: [CommonModule, ButtonComponent, ModalComponent, TranslatePipe],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss'
 })
@@ -16,6 +18,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private el = inject(ElementRef);
   private platformId = inject(PLATFORM_ID);
   private themeService = inject(ThemeService);
+  private language = inject(LanguageService);
 
   heroMockup = computed(() => {
     return this.themeService.isDark()
@@ -27,7 +30,60 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private mouseMoveListener: any = null;
   private simIntervalId: any = null;
 
-  activeSimStep = 0;
+  activeSimStep = signal(0);
+
+  simSteps = computed(() => {
+    const t = (key: string) => this.language.t(key);
+    this.language.lang();
+    return [
+      {
+        key: 'default',
+        label: t('sim.step.default'),
+        bullet: 'green',
+        title: t('sim.default.title'),
+        desc: t('sim.default.desc'),
+        speed: 75,
+        distance: t('sim.default.distance'),
+        hazard: '',
+        tone: 'normal'
+      },
+      {
+        key: 'warning',
+        label: t('sim.step.warning'),
+        bullet: 'yellow',
+        title: t('sim.warning.title'),
+        desc: t('sim.warning.desc'),
+        speed: 62,
+        distance: t('sim.warning.distance'),
+        hazard: t('sim.warning.hazard'),
+        tone: 'caution'
+      },
+      {
+        key: 'danger',
+        label: t('sim.step.danger'),
+        bullet: 'orange',
+        title: t('sim.danger.title'),
+        desc: t('sim.danger.desc'),
+        speed: 38,
+        distance: t('sim.danger.distance'),
+        hazard: t('sim.danger.hazard'),
+        tone: 'warning'
+      },
+      {
+        key: 'accident',
+        label: t('sim.step.accident'),
+        bullet: 'black',
+        title: t('sim.accident.title'),
+        desc: t('sim.accident.desc'),
+        speed: 0,
+        distance: t('sim.accident.distance'),
+        hazard: t('sim.accident.hazard'),
+        tone: 'danger'
+      }
+    ];
+  });
+
+  currentSim = computed(() => this.simSteps()[this.activeSimStep()] ?? this.simSteps()[0]);
 
   get isDemoModalOpen() {
     return this._isDemoModalOpen;
@@ -52,11 +108,11 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     this.isDemoModalOpen = false;
   }
 
-  startSimulation() {
-    this.activeSimStep = 0;
+  startSimulation(fromStep = 0) {
     this.stopSimulation();
+    this.activeSimStep.set(fromStep);
     this.simIntervalId = setInterval(() => {
-      this.activeSimStep = (this.activeSimStep + 1) % 4;
+      this.activeSimStep.update(step => (step + 1) % 4);
     }, 3200);
   }
 
@@ -68,8 +124,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   setSimStep(step: number) {
-    this.activeSimStep = step;
-    this.startSimulation(); // reset simulation timer
+    this.startSimulation(step);
   }
 
   ngAfterViewInit() {

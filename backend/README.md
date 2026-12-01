@@ -33,6 +33,12 @@ Copia `.env.example` → `.env` y completa:
 
 **No subas `.env` a git.** Solo vive en el servidor (`backend/.env`).
 
+## Probar sin correo
+
+En `backend/.env` pon `MAIL_DRY_RUN=true`. El `POST /api/register` valida el formulario y responde éxito sin abrir SMTP. En la consola de uvicorn verás `MAIL_DRY_RUN: registro aceptado sin correo`.
+
+Déjalo en `false` (o quítalo) cuando quieras el envío real por Mailcow. Hay que reiniciar uvicorn después de cambiar `.env`.
+
 ## Arranque local
 
 ```bash

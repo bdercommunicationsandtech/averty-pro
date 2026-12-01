@@ -9,30 +9,30 @@
     <div class="section-header" appReveal>
       <span class="section-badge">
         <lucide-icon [img]="activityIcon" [size]="14" [strokeWidth]="2.2"></lucide-icon>
-        IMPACTO DE AVERTY
+        {{ 'stats.badge' | t }}
       </span>
       <h2 class="section-title">
-        Métricas en <span class="accent">Tiempo Real</span>
+        {{ 'stats.title.1' | t }} <span class="accent">{{ 'stats.title.2' | t }}</span>
       </h2>
       <p class="section-desc">
-        Datos clave que muestran cómo Averty previene accidentes y mejora la seguridad en carretera.
+        {{ 'stats.sub' | t }}
       </p>
     </div>
 
     <div class="stats-grid">
-      <!-- Card 1: Accidentes prevenidos + radial -->
+      <!-- Card 1: Accidents prevented + radial -->
       <article class="stat-card color-red" appReveal>
         <div class="card-glow" aria-hidden="true"></div>
         <div class="stat-card-top">
           <div class="stat-icon color-red">
             <lucide-icon [img]="alertIcon" [size]="18" [strokeWidth]="2"></lucide-icon>
           </div>
-          <span class="stat-pill">Alerta temprana</span>
+          <span class="stat-pill">{{ 'stats.s1.pill' | t }}</span>
         </div>
         <h3 class="stat-value color-red">
           <span class="stat-counter" data-target="80" data-suffix="%">0</span>
         </h3>
-        <p class="stat-title">Accidentes prevenidos</p>
+        <p class="stat-title">{{ 'stats.s1.title' | t }}</p>
         <div class="stat-chart">
           <svg viewBox="0 0 120 120" class="chart-svg radial-chart" aria-hidden="true">
             <defs>
@@ -44,25 +44,25 @@
             <circle cx="60" cy="60" r="42" class="chart-radial-track" />
             <circle cx="60" cy="60" r="42" class="chart-radial-progress red" stroke="url(#donutRedGrad)" />
             <text x="60" y="58" text-anchor="middle" class="chart-mini-val">80%</text>
-            <text x="60" y="74" text-anchor="middle" class="chart-mini-lbl">evitados</text>
+            <text x="60" y="74" text-anchor="middle" class="chart-mini-lbl">{{ 'stats.s1.chart' | t }}</text>
           </svg>
         </div>
-        <p class="stat-desc">2.0s de aviso previo evitan el 80% de colisiones por alcance.</p>
+        <p class="stat-desc">{{ 'stats.s1.desc' | t }}</p>
       </article>
 
-      <!-- Card 2: Incidentes + area sparkline -->
+      <!-- Card 2: Incidents + area sparkline -->
       <article class="stat-card color-orange delay-1" appReveal>
         <div class="card-glow" aria-hidden="true"></div>
         <div class="stat-card-top">
           <div class="stat-icon color-orange">
             <lucide-icon [img]="carFrontIcon" [size]="18" [strokeWidth]="2"></lucide-icon>
           </div>
-          <span class="stat-pill">Tiempo real</span>
+          <span class="stat-pill">{{ 'stats.s2.pill' | t }}</span>
         </div>
         <h3 class="stat-value color-orange">
           <span class="stat-counter" data-target="50" data-suffix="+">0</span>
         </h3>
-        <p class="stat-title">Incidentes registrados</p>
+        <p class="stat-title">{{ 'stats.s2.title' | t }}</p>
         <div class="stat-chart">
           <svg viewBox="0 0 180 90" class="chart-svg area-chart" aria-hidden="true">
             <defs>
@@ -83,22 +83,22 @@
             <text x="170" y="84" text-anchor="end" class="mini-axis">May</text>
           </svg>
         </div>
-        <p class="stat-desc">Accidentes y frenadas bruscas detectados antes de entrar en vista.</p>
+        <p class="stat-desc">{{ 'stats.s2.desc' | t }}</p>
       </article>
 
-      <!-- Card 3: Precisión + risk bars -->
+      <!-- Card 3: Accuracy + risk bars -->
       <article class="stat-card color-yellow delay-15" appReveal>
         <div class="card-glow" aria-hidden="true"></div>
         <div class="stat-card-top">
           <div class="stat-icon color-yellow">
             <lucide-icon [img]="crosshairIcon" [size]="18" [strokeWidth]="2"></lucide-icon>
           </div>
-          <span class="stat-pill">Alta confianza</span>
+          <span class="stat-pill">{{ 'stats.s3.pill' | t }}</span>
         </div>
         <h3 class="stat-value color-yellow">
           <span class="stat-counter" data-target="98" data-suffix="%">0</span>
         </h3>
-        <p class="stat-title">Precisión de detección</p>
+        <p class="stat-title">{{ 'stats.s3.title' | t }}</p>
         <div class="stat-chart">
           <svg viewBox="0 0 180 90" class="chart-svg risk-chart" aria-hidden="true">
             <g transform="translate(8, 8)">
@@ -106,29 +106,29 @@
               <rect x="44" y="32" width="34" height="38" rx="6" class="risk-bar caution" />
               <rect x="88" y="20" width="34" height="50" rx="6" class="risk-bar warning" />
               <rect x="132" y="8" width="34" height="62" rx="6" class="risk-bar danger" />
-              <text x="17" y="84" text-anchor="middle" class="mini-axis">Ok</text>
-              <text x="61" y="84" text-anchor="middle" class="mini-axis">Prec.</text>
-              <text x="105" y="84" text-anchor="middle" class="mini-axis">Alerta</text>
-              <text x="149" y="84" text-anchor="middle" class="mini-axis">Peligro</text>
+              <text x="17" y="84" text-anchor="middle" class="mini-axis">{{ 'stats.s3.ok' | t }}</text>
+              <text x="61" y="84" text-anchor="middle" class="mini-axis">{{ 'stats.s3.caution' | t }}</text>
+              <text x="105" y="84" text-anchor="middle" class="mini-axis">{{ 'stats.s3.alert' | t }}</text>
+              <text x="149" y="84" text-anchor="middle" class="mini-axis">{{ 'stats.s3.danger' | t }}</text>
             </g>
           </svg>
         </div>
-        <p class="stat-desc">Filtra falsos positivos: alertas solo cuando el riesgo es real.</p>
+        <p class="stat-desc">{{ 'stats.s3.desc' | t }}</p>
       </article>
 
-      <!-- Card 4: Latencia + gauge -->
+      <!-- Card 4: Latency + gauge -->
       <article class="stat-card color-blue delay-2" appReveal>
         <div class="card-glow" aria-hidden="true"></div>
         <div class="stat-card-top">
           <div class="stat-icon color-blue">
             <lucide-icon [img]="zapIcon" [size]="18" [strokeWidth]="2"></lucide-icon>
           </div>
-          <span class="stat-pill">Baja latencia</span>
+          <span class="stat-pill">{{ 'stats.s4.pill' | t }}</span>
         </div>
         <h3 class="stat-value color-blue">
           <span class="stat-counter" data-target="24" data-suffix=" ms">0</span>
         </h3>
-        <p class="stat-title">Respuesta de la red</p>
+        <p class="stat-title">{{ 'stats.s4.title' | t }}</p>
         <div class="stat-chart">
           <svg viewBox="0 0 140 90" class="chart-svg gauge-chart" aria-hidden="true">
             <defs>
@@ -146,7 +146,7 @@
             <text x="70" y="58" text-anchor="middle" class="chart-mini-val blue">24 ms</text>
           </svg>
         </div>
-        <p class="stat-desc">Avisos en milisegundos entre conductores del mismo segmento.</p>
+        <p class="stat-desc">{{ 'stats.s4.desc' | t }}</p>
       </article>
     </div>
   </div>

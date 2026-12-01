@@ -5,19 +5,19 @@
     <div class="section-header">
       <span class="section-badge">
         <lucide-icon [img]="flaskIcon" [size]="14" [strokeWidth]="2.2"></lucide-icon>
-        SAFETY SCIENCE
+        {{ 'research.badge' | t }}
       </span>
       <h2 class="section-title">
-        Research & <span class="accent">Methodology</span>
+        {{ 'research.title.1' | t }} <span class="accent">{{ 'research.title.2' | t }}</span>
       </h2>
-      <p class="section-sub">A research-driven solution built for maximum safety effectiveness</p>
+      <p class="section-sub">{{ 'research.sub' | t }}</p>
       <p class="research-desc">
-        Averty is engineered based on human reaction windows, cognitive load constraints, and vehicle collision statistics. Explore our methodology.
+        {{ 'research.intro' | t }}
       </p>
     </div>
 
     <div class="research-container">
-      <div class="research-tabs-list" role="tablist" aria-label="Research topics">
+      <div class="research-tabs-list" role="tablist" [attr.aria-label]="'research.tabs' | t">
         @for (tab of tabs(); track tab.id) {
           <button
             type="button"

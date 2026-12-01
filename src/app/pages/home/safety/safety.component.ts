@@ -1,65 +1,63 @@
-import { Component, signal, AfterViewInit, OnDestroy, ElementRef, inject, PLATFORM_ID } from '@angular/core';
+import { Component, computed, AfterViewInit, OnDestroy, ElementRef, inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { LucideAngularModule, Gauge, Navigation2, Route, Eye } from 'lucide-angular';
 import Swiper from 'swiper';
 import { Pagination } from 'swiper/modules';
-
-interface SafetyFact {
-  highlight: string;
-  badge: string;
-  description: string;
-  delayClass: string;
-  colorClass: string;
-  icon: any;
-}
+import { LanguageService } from '../../../core/services/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-safety',
   standalone: true,
-  imports: [CommonModule, RevealDirective, LucideAngularModule],
+  imports: [CommonModule, RevealDirective, LucideAngularModule, TranslatePipe],
   templateUrl: './safety.component.html',
   styleUrl: './safety.component.scss'
 })
 export class SafetyComponent implements AfterViewInit, OnDestroy {
   private el = inject(ElementRef);
   private platformId = inject(PLATFORM_ID);
+  private language = inject(LanguageService);
   private swiperInstance: Swiper | null = null;
 
-  facts = signal<SafetyFact[]>([
-    {
-      highlight: '1.5s Delay',
-      badge: 'Delayed Reactions',
-      description: 'At highway speeds, a 1.5-second delay in braking reaction time triples the risk of multi-vehicle freeway pileups.',
-      delayClass: '',
-      colorClass: 'color-red',
-      icon: Gauge
-    },
-    {
-      highlight: 'Traditional GPS',
-      badge: 'Reactive Navigation',
-      description: 'Standard navigation apps alert you after you have already entered the tailback, leaving no margin to safely slow down.',
-      delayClass: 'delay-1',
-      colorClass: 'color-orange',
-      icon: Navigation2
-    },
-    {
-      highlight: '40%+ Dangers',
-      badge: 'Hidden Traffic',
-      description: 'Over 40% of highway crashes occur beyond bends or hills where the stopped traffic queue is completely hidden from view.',
-      delayClass: 'delay-15',
-      colorClass: 'color-yellow',
-      icon: Route
-    },
-    {
-      highlight: '3s Distraction',
-      badge: 'Driver Inattention',
-      description: 'Even attentive drivers look away from the road for 2-3 seconds at a time, making active audio-visual alerts indispensable.',
-      delayClass: 'delay-2',
-      colorClass: 'color-blue',
-      icon: Eye
-    }
-  ]);
+  facts = computed(() => {
+    this.language.lang();
+    const t = (key: string) => this.language.t(key);
+    return [
+      {
+        highlight: t('safety.f1.highlight'),
+        badge: t('safety.f1.badge'),
+        description: t('safety.f1.desc'),
+        delayClass: '',
+        colorClass: 'color-red',
+        icon: Gauge
+      },
+      {
+        highlight: t('safety.f2.highlight'),
+        badge: t('safety.f2.badge'),
+        description: t('safety.f2.desc'),
+        delayClass: 'delay-1',
+        colorClass: 'color-orange',
+        icon: Navigation2
+      },
+      {
+        highlight: t('safety.f3.highlight'),
+        badge: t('safety.f3.badge'),
+        description: t('safety.f3.desc'),
+        delayClass: 'delay-15',
+        colorClass: 'color-yellow',
+        icon: Route
+      },
+      {
+        highlight: t('safety.f4.highlight'),
+        badge: t('safety.f4.badge'),
+        description: t('safety.f4.desc'),
+        delayClass: 'delay-2',
+        colorClass: 'color-blue',
+        icon: Eye
+      }
+    ];
+  });
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -92,7 +90,7 @@ export class SafetyComponent implements AfterViewInit, OnDestroy {
               modules: [Pagination],
               slidesPerView: 1,
               centeredSlides: true,
-              spaceBetween: 30,
+              spaceBetween: 16,
               initialSlide: 0,
               grabCursor: true,
               pagination: {

@@ -5,14 +5,14 @@
     <div class="section-header">
       <span class="section-badge">
         <span class="live-dot" aria-hidden="true"></span>
-        LIVE SAFETY VIEW
+        {{ 'map.badge' | t }}
       </span>
       <h2 class="section-title">
-        Interactive <span class="accent">Road Map</span>
+        {{ 'map.title.1' | t }} <span class="accent">{{ 'map.title.2' | t }}</span>
       </h2>
-      <p class="section-sub">Safer roads start with real-time driving intelligence</p>
+      <p class="section-sub">{{ 'map.sub' | t }}</p>
       <p class="map-section-desc">
-        Click on the active nodes along the highway segment below to see how the Averty network detects risks and coordinates instant safety zones.
+        {{ 'map.desc' | t }}
       </p>
     </div>
 
@@ -20,10 +20,10 @@
       <!-- Left: Interactive map -->
       <div class="map-visual-container">
         <div class="map-legend" aria-hidden="true">
-          <span class="legend-item"><i class="dot green"></i> Tráfico fluido</span>
-          <span class="legend-item"><i class="dot yellow"></i> Precaución</span>
-          <span class="legend-item"><i class="dot red"></i> Peligro</span>
-          <span class="legend-item"><i class="line-dash"></i> Segmento de vía</span>
+          <span class="legend-item"><i class="dot green"></i> {{ 'map.legend.flow' | t }}</span>
+          <span class="legend-item"><i class="dot yellow"></i> {{ 'map.legend.caution' | t }}</span>
+          <span class="legend-item"><i class="dot red"></i> {{ 'map.legend.danger' | t }}</span>
+          <span class="legend-item"><i class="line-dash"></i> {{ 'map.legend.segment' | t }}</span>
         </div>
 
         <svg viewBox="0 0 600 400" class="highway-svg" xmlns="http://www.w3.org/2000/svg">
@@ -60,21 +60,21 @@
             <circle cx="100" cy="210" r="60" class="wave-ring green-ring delay-1" />
           }
 
-          <g class="map-node node-green" [class.active]="activeNode() === 3" (click)="setActiveNode(3)" (keydown.enter)="setActiveNode(3)" role="button" tabindex="0" aria-label="Tráfico fluido">
+          <g class="map-node node-green" [class.active]="activeNode() === 3" (click)="setActiveNode(3)" (keydown.enter)="setActiveNode(3)" role="button" tabindex="0" [attr.aria-label]="nodes()[3].label">
             <circle cx="100" cy="210" r="28" class="node-hit" />
             <circle cx="100" cy="210" r="16" class="node-pulse green" />
             <circle cx="100" cy="210" r="10" class="node-core green" />
             <circle cx="100" cy="210" r="3.5" class="node-dot" fill="#ffffff" />
           </g>
 
-          <g class="map-node node-red" [class.active]="activeNode() === 1" (click)="setActiveNode(1)" (keydown.enter)="setActiveNode(1)" role="button" tabindex="0" aria-label="Riesgo de colisión">
+          <g class="map-node node-red" [class.active]="activeNode() === 1" (click)="setActiveNode(1)" (keydown.enter)="setActiveNode(1)" role="button" tabindex="0" [attr.aria-label]="nodes()[1].label">
             <circle cx="280" cy="225" r="28" class="node-hit" />
             <circle cx="280" cy="225" r="16" class="node-pulse red" />
             <circle cx="280" cy="225" r="10" class="node-core red" />
             <circle cx="280" cy="225" r="3.5" class="node-dot" fill="#ffffff" />
           </g>
 
-          <g class="map-node node-yellow" [class.active]="activeNode() === 2" (click)="setActiveNode(2)" (keydown.enter)="setActiveNode(2)" role="button" tabindex="0" aria-label="Zona de reducción">
+          <g class="map-node node-yellow" [class.active]="activeNode() === 2" (click)="setActiveNode(2)" (keydown.enter)="setActiveNode(2)" role="button" tabindex="0" [attr.aria-label]="nodes()[2].label">
             <circle cx="460" cy="235" r="28" class="node-hit" />
             <circle cx="460" cy="235" r="16" class="node-pulse yellow" />
             <circle cx="460" cy="235" r="10" class="node-core yellow" />
@@ -87,7 +87,7 @@
         <span class="map-float-badge slow-badge" style="top: 34%; left: 72%;">{{ nodes()[2].label }}</span>
 
         <div class="map-hint">
-          <span>👆</span> Haz clic en un nodo para ver los detalles
+          <span>👆</span> {{ 'map.hint' | t }}
         </div>
       </div>
 
@@ -118,21 +118,21 @@
               <div class="metric-icon">
                 <lucide-icon [img]="radioIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
               </div>
-              <span class="metric-label">Radio de Alerta</span>
+              <span class="metric-label">{{ 'map.metric.radius' | t }}</span>
               <span class="metric-val">{{ node.radius }}</span>
             </div>
             <div class="metric-item">
               <div class="metric-icon">
                 <lucide-icon [img]="zapIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
               </div>
-              <span class="metric-label">Latencia de Red</span>
+              <span class="metric-label">{{ 'map.metric.latency' | t }}</span>
               <span class="metric-val">{{ node.latency }}</span>
             </div>
             <div class="metric-item">
               <div class="metric-icon">
                 <lucide-icon [img]="shieldIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
               </div>
-              <span class="metric-label">Confianza</span>
+              <span class="metric-label">{{ 'map.metric.confidence' | t }}</span>
               <span class="metric-val">{{ node.confidence }}</span>
             </div>
           </div>
@@ -140,7 +140,7 @@
           <div class="panel-insight-block">
             <div class="insight-header">
               <lucide-icon [img]="protocolIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
-              <h4 class="insight-title">Protocolo de Seguridad</h4>
+              <h4 class="insight-title">{{ 'map.protocol' | t }}</h4>
             </div>
             <p class="insight-text">{{ node.protocol }}</p>
           </div>

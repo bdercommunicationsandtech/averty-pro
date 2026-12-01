@@ -514,8 +514,34 @@
 }
 
 @media (max-width: 576px) {
+  .hiw {
+    overflow-x: hidden;
+  }
+
   .hiw-inner {
-    padding: 0 24px;
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .steps-grid {
+    padding: 0;
+    gap: 32px;
+  }
+
+  .step-card {
+    padding: 28px 18px;
+    width: 100%;
+  }
+
+  .step-desc {
+    max-width: 100%;
+  }
+
+  .step-bubble {
+    max-width: min(240px, 88vw);
   }
 
   .hiw-road {

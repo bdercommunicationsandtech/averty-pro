@@ -15,6 +15,13 @@ async def submit_register(
     if payload.website.strip():
         return RegisterResponse(ok=True, message="Request accepted.")
 
+    if settings.mail_dry_run:
+        print(
+            f"MAIL_DRY_RUN: registro aceptado sin correo — {payload.name} {payload.last_name} <{payload.email}>",
+            flush=True,
+        )
+        return RegisterResponse(ok=True, message="¡Registro completado con éxito! Bienvenido a Averty.")
+
     try:
         await send_register_email(payload=payload, settings=settings)
     except Exception as exc:

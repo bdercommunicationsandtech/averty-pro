@@ -1,12 +1,12 @@
 ﻿<section class="tech-section">
   <div class="tech-bg"></div>
   <div class="tech-inner" appReveal>
-    <div class="section-label">TECH STACK</div>
-    <h2 class="tech-title">Built with best-in-class technologies</h2>
-    <p class="tech-subtitle">Every layer of Averty is powered by proven, production-ready tools.</p>
+    <div class="section-label">{{ 'tech.label' | t }}</div>
+    <h2 class="tech-title">{{ 'tech.title' | t }}</h2>
+    <p class="tech-subtitle">{{ 'tech.sub' | t }}</p>
 
     <div class="tech-grid">
-      @for (tech of techs; track tech.name) {
+      @for (tech of techs(); track tech.name) {
         <div class="tech-card">
           <div class="tech-logo-wrap">
             <img [src]="tech.logo" [alt]="tech.name + ' logo'" class="tech-logo" />

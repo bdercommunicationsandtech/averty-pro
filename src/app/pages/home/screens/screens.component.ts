@@ -6,11 +6,13 @@ import { LucideAngularModule, Heart, TriangleAlert, Activity, CarFront, Eye, Zap
 import Swiper from 'swiper';
 import { Pagination, EffectCoverflow } from 'swiper/modules';
 import { ThemeService } from '../../../core/services/theme.service';
+import { LanguageService } from '../../../core/services/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-screens',
   standalone: true,
-  imports: [CommonModule, RevealDirective, LucideAngularModule],
+  imports: [CommonModule, RevealDirective, LucideAngularModule, TranslatePipe],
   templateUrl: './screens.component.html',
   styleUrl: './screens.component.scss'
 })
@@ -19,15 +21,20 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private swiperInstance: Swiper | null = null;
   private themeService = inject(ThemeService);
+  private language = inject(LanguageService);
 
   carIcon = CarFront;
   activeScreenIndex = signal<number>(0);
 
-  pillars = [
-    { icon: Eye, text: 'Identifica el riesgo' },
-    { icon: Zap, text: 'Te alerta a tiempo' },
-    { icon: Shield, text: 'Te ayuda a prevenir accidentes' }
-  ];
+  pillars = computed(() => {
+    this.language.lang();
+    const t = (key: string) => this.language.t(key);
+    return [
+      { icon: Eye, text: t('screens.p1') },
+      { icon: Zap, text: t('screens.p2') },
+      { icon: Shield, text: t('screens.p3') }
+    ];
+  });
 
   setScreenIndex(index: number) {
     this.activeScreenIndex.set(index);
@@ -35,41 +42,43 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
 
   screens = computed<(Screen & { number: string })[]>(() => {
     const isDark = this.themeService.isDark();
+    this.language.lang();
+    const t = (key: string) => this.language.t(key);
     return [
       {
         number: '01',
-        label: 'DEFAULT',
+        label: t('screens.s1.label'),
         colorClass: 'color-green',
         icon: Heart,
         mockup: isDark ? 'assets/mockups/default oscuro.png' : 'assets/mockups/default.png',
-        desc: 'Route Selection — Navigation screen at 0 mph showing target destination options on map.',
+        desc: t('screens.s1.desc'),
         delayClass: 'delay-1'
       },
       {
         number: '02',
-        label: 'WARNING',
+        label: t('screens.s2.label'),
         colorClass: 'color-caution',
         icon: TriangleAlert,
         mockup: isDark ? 'assets/mockups/warning oscuro.png' : 'assets/mockups/Warning.png',
-        desc: 'Slow Down Warning — Orange caution banner alerting you to reduce speed from 85 mph.',
+        desc: t('screens.s2.desc'),
         delayClass: 'delay-1'
       },
       {
         number: '03',
-        label: 'DANGER',
+        label: t('screens.s3.label'),
         colorClass: 'color-red',
         icon: TriangleAlert,
         mockup: isDark ? 'assets/mockups/Danger oscuro.png' : 'assets/mockups/Danger.png',
-        desc: 'Danger Alert — Red high-speed alert warning of vehicles traveling over 90 mph.',
+        desc: t('screens.s3.desc'),
         delayClass: 'delay-2'
       },
       {
         number: '04',
-        label: 'ACCIDENT',
+        label: t('screens.s4.label'),
         colorClass: 'color-blue',
         icon: Activity,
         mockup: isDark ? 'assets/mockups/accident oscuro.png' : 'assets/mockups/accident claro.png',
-        desc: 'Accident Alert — Notification warning of a freeway crash detected ahead on your route.',
+        desc: t('screens.s4.desc'),
         delayClass: 'delay-3'
       }
     ];
@@ -108,10 +117,11 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
               slidesPerView: 'auto',
               centeredSlides: true,
               grabCursor: true,
+              spaceBetween: 12,
               coverflowEffect: {
-                rotate: 25,
-                stretch: 0,
-                depth: 100,
+                rotate: 12,
+                stretch: -10,
+                depth: 80,
                 modifier: 1,
                 slideShadows: false
               },

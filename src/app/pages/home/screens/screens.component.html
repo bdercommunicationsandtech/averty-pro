@@ -3,13 +3,12 @@
   <div class="screens-bg"></div>
   <div class="screens-inner">
     <div class="section-header" appReveal>
-      <p class="section-eyebrow">APP SCREENS</p>
+      <p class="section-eyebrow">{{ 'screens.eyebrow' | t }}</p>
       <h2 class="section-title">
-        4 ALERT STATES. <span class="accent">INSTANT CLARITY.</span>
+        {{ 'screens.title.1' | t }} <span class="accent">{{ 'screens.title.2' | t }}</span>
       </h2>
       <p class="screens-desc">
-        The app communicates risk through color and distance —
-        a single glance tells drivers exactly what to do.
+        {{ 'screens.desc' | t }}
       </p>
     </div>
 
@@ -58,7 +57,7 @@
 
       <!-- Right: Feature pillars -->
       <aside class="showcase-pillars">
-        @for (pillar of pillars; track pillar.text) {
+        @for (pillar of pillars(); track pillar.text) {
           <div class="pillar-item">
             <div class="pillar-icon">
               <lucide-icon [img]="pillar.icon" [size]="26" [strokeWidth]="1.8"></lucide-icon>

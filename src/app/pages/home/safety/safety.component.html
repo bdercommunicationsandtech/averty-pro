@@ -6,11 +6,11 @@
       <div class="section-title-row">
         <span class="title-line title-line-left" aria-hidden="true"></span>
         <h2 class="section-title">
-          WHY IT <span class="accent">MATTERS</span>
+          {{ 'safety.title.1' | t }} <span class="accent">{{ 'safety.title.2' | t }}</span>
         </h2>
         <span class="title-line title-line-right" aria-hidden="true"></span>
       </div>
-      <p class="section-sub">The reality of our roads today.</p>
+      <p class="section-sub">{{ 'safety.sub' | t }}</p>
     </div>
 
     <div class="safety-grid swiper">
@@ -36,10 +36,10 @@
 
     <div class="safety-footer" appReveal>
       <p class="safety-emphasis">
-        The road doesn't give <span class="accent">second chances.</span>
+        {{ 'safety.emphasis.1' | t }} <span class="accent">{{ 'safety.emphasis.2' | t }}</span>
       </p>
-      <p class="safety-tagline">Averty helps you stay one step ahead of the unexpected.</p>
-      <a class="scroll-chevrons" href="#how-it-works" aria-label="Scroll to How It Works">
+      <p class="safety-tagline">{{ 'safety.tagline' | t }}</p>
+      <a class="scroll-chevrons" href="#how-it-works" [attr.aria-label]="'safety.scroll' | t">
         <span></span>
         <span></span>
       </a>

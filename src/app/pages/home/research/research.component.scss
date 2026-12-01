@@ -398,6 +398,13 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .research-tab-btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 44px;
+  }
+
   .tab-content-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -410,16 +417,25 @@
 
 @media (max-width: 560px) {
   .research-section { padding: 100px 0 80px; }
-  .research-inner { padding: 0 20px; }
+  .research-inner { padding: 0 16px; }
+  .section-title {
+    font-size: clamp(24px, 7vw, 32px);
+  }
   .research-tabs-list {
     grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .research-tab-btn {
+    white-space: normal;
+    font-size: 12px;
+    padding: 10px 12px;
   }
   .research-content-card {
-    padding: 20px;
+    padding: 16px;
     border-radius: 18px;
   }
   .donut-wrap {
-    width: 170px;
-    height: 170px;
+    width: min(170px, 55vw);
+    height: min(170px, 55vw);
   }
 }

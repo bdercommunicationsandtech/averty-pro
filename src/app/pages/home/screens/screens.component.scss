@@ -596,6 +596,22 @@
 @media (max-width: 767px) {
   .screens {
     overflow: hidden;
+    padding: 100px 0 72px;
+  }
+
+  .screens-inner {
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: clamp(22px, 6.5vw, 28px);
+    letter-spacing: 0.5px;
+    padding: 0 4px;
+  }
+
+  .screens-desc {
+    font-size: 14px;
+    padding: 0 4px;
   }
 
   .showcase-desktop {
@@ -607,6 +623,7 @@
     overflow: hidden;
     width: 100%;
     margin-top: 40px;
+    padding-bottom: 8px;
   }
 
   .swiper-wrapper {
@@ -621,22 +638,25 @@
   .swiper-slide {
     display: flex;
     justify-content: center;
-    align-items: center;
-    width: 280px !important;
+    align-items: stretch;
+    width: min(280px, 82vw) !important;
+    box-sizing: border-box;
   }
 
   .screen-card {
-    width: 280px;
-    max-width: 280px;
+    width: 100%;
+    max-width: min(280px, 82vw);
     height: auto;
     margin: 0 auto;
+    padding: 28px 18px 10px;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
   }
 
   .screen-mockup-wrap {
-    width: 180px;
-    height: 360px;
+    width: min(180px, 52vw);
+    height: auto;
+    aspect-ratio: 1 / 2;
   }
 }

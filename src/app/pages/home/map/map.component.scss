@@ -551,20 +551,37 @@
 @media (max-width: 640px) {
   .road-map-section {
     padding: 100px 0 80px;
+    overflow: hidden;
   }
 
   .map-inner {
-    padding: 0 24px;
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 7vw, 32px);
   }
 
   .map-showcase-card {
-    padding: 16px;
+    padding: 14px;
     border-radius: 18px;
+    gap: 18px;
+  }
+
+  .map-visual-container {
+    min-height: 260px;
+    padding: 14px;
   }
 
   .map-legend {
-    max-width: calc(100% - 28px);
-    border-radius: 16px;
+    max-width: calc(100% - 20px);
+    border-radius: 14px;
+    gap: 8px 10px;
+    padding: 7px 10px;
+  }
+
+  .legend-item {
+    font-size: 10px;
   }
 
   .map-float-badge {
