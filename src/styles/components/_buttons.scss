@@ -1,80 +1,94 @@
 /* ── Global Button Component Styles ── */
+/* Neon finish inspired by bder-live-landing: gradient + glow + shimmer */
 
-.btn-access {
-  padding: 12px 28px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(250%) skewX(-15deg); }
+}
+
+%btn-neon-base {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, #3a5ce0 0%, #5074ff 45%, #22d3ee 130%);
+  color: #fff;
+  box-shadow: var(--neon-btn-shadow);
+  transition: var(--transition-premium);
   cursor: pointer;
   font-family: var(--font);
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    animation: shimmerSweep 3.5s infinite;
+    pointer-events: none;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--neon-btn-shadow-hover);
+    filter: brightness(1.06);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+.btn-access {
+  @extend %btn-neon-base;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
-  box-shadow: var(--shadow-md);
-  transition: var(--transition-premium);
-  white-space: nowrap;
-  position: relative;
-}
-
-.btn-access:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  filter: brightness(1.05);
-}
-
-.btn-access:active {
-  transform: translateY(0);
 }
 
 .btn-demo {
+  @extend %btn-neon-base;
   padding: 16px 40px;
-  border: none;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
-  cursor: pointer;
-  font-family: var(--font);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: #fff;
-  box-shadow: var(--shadow-md);
-  transition: var(--transition-premium);
-  position: relative;
-}
 
-.btn-demo:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  filter: brightness(1.05);
-}
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+  }
 
-.btn-demo:active {
-  transform: translateY(-1px);
+  &:active:not(:disabled) {
+    transform: translateY(-1px);
+  }
 }
 
 .btn-register {
+  @extend %btn-neon-base;
   padding: 14px 36px;
-  border: none;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-d) 100%);
-  cursor: pointer;
-  font-family: var(--font);
   font-size: 16px;
   font-weight: 600;
-  color: #fff;
-  box-shadow: var(--shadow-md);
-  transition: var(--transition-premium);
   margin-top: 8px;
-}
-
-.btn-register:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  filter: brightness(1.05);
-}
-
-.btn-register:active {
-  transform: translateY(0);
 }
 
 .btn-social-outline {
@@ -93,19 +107,27 @@
 }
 
 .btn-social-outline:hover {
-  border-color: var(--blue);
+  border-color: rgba(80, 116, 255, 0.45);
+  color: var(--blue);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 24px -8px rgba(80, 116, 255, 0.25);
 }
 
 .btn-social-outline:active {
   transform: translateY(0);
 }
 
-.btn-social-outline:disabled,
-.btn-register:disabled {
+.btn-social-outline:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none !important;
   box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-access::after,
+  .btn-demo::after,
+  .btn-register::after {
+    animation: none !important;
+  }
 }

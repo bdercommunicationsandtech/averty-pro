@@ -1,32 +1,48 @@
-<!-- ══════ ROAD SAFETY CHALLENGES ══════ -->
+<!-- ══════ WHY IT MATTERS ══════ -->
 <section class="safety" id="safety">
   <div class="safety-bg"></div>
   <div class="safety-inner">
     <div class="section-header" appReveal>
-      <h2 class="section-title">WHY IT MATTERS</h2>
-      <p class="section-sub">The reality of our roads today</p>
+      <div class="section-title-row">
+        <span class="title-line title-line-left" aria-hidden="true"></span>
+        <h2 class="section-title">
+          WHY IT <span class="accent">MATTERS</span>
+        </h2>
+        <span class="title-line title-line-right" aria-hidden="true"></span>
+      </div>
+      <p class="section-sub">The reality of our roads today.</p>
     </div>
 
     <div class="safety-grid swiper">
       <div class="swiper-wrapper">
-        @for (fact of facts(); track fact.title) {
+        @for (fact of facts(); track fact.highlight) {
           <div class="swiper-slide">
-            <app-card [class]="'safety-card ' + fact.colorClass + ' ' + fact.delayClass" appReveal>
+            <article [class]="'safety-card ' + fact.colorClass + ' ' + fact.delayClass" appReveal>
+              <div class="card-glow" aria-hidden="true"></div>
               <div class="safety-card-content">
-                <div class="safety-badge-container">
-                  <div [class]="'safety-icon-badge ' + fact.colorClass">
-                    <lucide-icon [img]="fact.icon" class="safety-card-icon" [class]="fact.colorClass"></lucide-icon>
-                  </div>
+                <div [class]="'safety-icon-badge ' + fact.colorClass">
+                  <lucide-icon [img]="fact.icon" class="safety-card-icon" [class]="fact.colorClass"></lucide-icon>
                 </div>
-                <span [class]="'safety-highlight ' + fact.colorClass">{{ fact.highlight }}</span>
-                <h3 class="safety-title">{{ fact.title }}</h3>
+                <h3 [class]="'safety-highlight ' + fact.colorClass">{{ fact.highlight }}</h3>
+                <span class="safety-pill">{{ fact.badge }}</span>
                 <p class="safety-desc">{{ fact.description }}</p>
               </div>
-            </app-card>
+            </article>
           </div>
         }
       </div>
       <div class="swiper-pagination"></div>
+    </div>
+
+    <div class="safety-footer" appReveal>
+      <p class="safety-emphasis">
+        The road doesn't give <span class="accent">second chances.</span>
+      </p>
+      <p class="safety-tagline">Averty helps you stay one step ahead of the unexpected.</p>
+      <a class="scroll-chevrons" href="#how-it-works" aria-label="Scroll to How It Works">
+        <span></span>
+        <span></span>
+      </a>
     </div>
   </div>
 </section>

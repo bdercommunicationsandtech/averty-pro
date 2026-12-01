@@ -1,10 +1,15 @@
 <section class="road-map-section" id="road-map" appReveal>
   <div class="map-bg-glow"></div>
-  
+
   <div class="map-inner">
     <div class="section-header">
-      <span class="section-badge">Live Safety View</span>
-      <h2 class="section-title">Interactive Road Map</h2>
+      <span class="section-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        LIVE SAFETY VIEW
+      </span>
+      <h2 class="section-title">
+        Interactive <span class="accent">Road Map</span>
+      </h2>
       <p class="section-sub">Safer roads start with real-time driving intelligence</p>
       <p class="map-section-desc">
         Click on the active nodes along the highway segment below to see how the Averty network detects risks and coordinates instant safety zones.
@@ -12,39 +17,38 @@
     </div>
 
     <div class="map-showcase-card">
-      <!-- Left: Interactive Visual Map (Freeway SVG Segment) -->
+      <!-- Left: Interactive map -->
       <div class="map-visual-container">
-        <!-- SVG Freeway Path -->
+        <div class="map-legend" aria-hidden="true">
+          <span class="legend-item"><i class="dot green"></i> Tráfico fluido</span>
+          <span class="legend-item"><i class="dot yellow"></i> Precaución</span>
+          <span class="legend-item"><i class="dot red"></i> Peligro</span>
+          <span class="legend-item"><i class="line-dash"></i> Segmento de vía</span>
+        </div>
+
         <svg viewBox="0 0 600 400" class="highway-svg" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- Highway lines and gradients -->
             <linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#0e1320" />
               <stop offset="100%" stop-color="#171e2e" />
             </linearGradient>
-            
-            <!-- Traffic flow glow brand gradient -->
+
             <linearGradient id="trafficFlowGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#5074ff" stop-opacity="0.8" />
-              <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.8" />
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.8" />
+              <stop offset="0%" stop-color="#22a655" stop-opacity="0.9" />
+              <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.9" />
+              <stop offset="65%" stop-color="#ef4444" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#4db8ff" stop-opacity="0.85" />
             </linearGradient>
 
             <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#5074ff" flood-opacity="0.8" />
+              <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#4db8ff" flood-opacity="0.75" />
             </filter>
           </defs>
 
-          <!-- The Highway road path -->
           <path d="M -50 250 C 150 150, 450 300, 650 150" fill="none" stroke="url(#roadGrad)" stroke-width="80" stroke-linecap="round" />
-          
-          <!-- Lane dashes -->
           <path d="M -50 250 C 150 150, 450 300, 650 150" fill="none" stroke="#252d41" stroke-width="4" stroke-dasharray="12,15" />
-          
-          <!-- Animated Traffic Flow Glow -->
-          <path d="M -50 250 C 150 150, 450 300, 650 150" fill="none" stroke="url(#trafficFlowGrad)" stroke-width="6" class="traffic-flow-path" />
+          <path d="M -50 250 C 150 150, 450 300, 650 150" fill="none" stroke="url(#trafficFlowGrad)" stroke-width="6" class="traffic-flow-path" filter="url(#glowFilter)" />
 
-          <!-- Active Warning Wave Rings -->
           @if (activeNode() === 1) {
             <circle cx="280" cy="225" r="30" class="wave-ring red-ring" />
             <circle cx="280" cy="225" r="60" class="wave-ring red-ring delay-1" />
@@ -56,69 +60,92 @@
             <circle cx="100" cy="210" r="60" class="wave-ring green-ring delay-1" />
           }
 
-          <!-- Pulsing Map Nodes (Pins) -->
-          <!-- Node 3: Safe Zone -->
-          <g class="map-node node-green" [class.active]="activeNode() === 3" (click)="setActiveNode(3)">
+          <g class="map-node node-green" [class.active]="activeNode() === 3" (click)="setActiveNode(3)" (keydown.enter)="setActiveNode(3)" role="button" tabindex="0" aria-label="Tráfico fluido">
+            <circle cx="100" cy="210" r="28" class="node-hit" />
             <circle cx="100" cy="210" r="16" class="node-pulse green" />
-            <circle cx="100" cy="210" r="8" class="node-core green" />
-            <circle cx="100" cy="210" r="3" fill="#ffffff" />
+            <circle cx="100" cy="210" r="10" class="node-core green" />
+            <circle cx="100" cy="210" r="3.5" class="node-dot" fill="#ffffff" />
           </g>
 
-          <!-- Node 1: Stopped Vehicle Alert -->
-          <g class="map-node node-red" [class.active]="activeNode() === 1" (click)="setActiveNode(1)">
+          <g class="map-node node-red" [class.active]="activeNode() === 1" (click)="setActiveNode(1)" (keydown.enter)="setActiveNode(1)" role="button" tabindex="0" aria-label="Riesgo de colisión">
+            <circle cx="280" cy="225" r="28" class="node-hit" />
             <circle cx="280" cy="225" r="16" class="node-pulse red" />
-            <circle cx="280" cy="225" r="8" class="node-core red" />
-            <circle cx="280" cy="225" r="3" fill="#ffffff" />
+            <circle cx="280" cy="225" r="10" class="node-core red" />
+            <circle cx="280" cy="225" r="3.5" class="node-dot" fill="#ffffff" />
           </g>
 
-          <!-- Node 2: Heavy Deceleration Warning -->
-          <g class="map-node node-yellow" [class.active]="activeNode() === 2" (click)="setActiveNode(2)">
+          <g class="map-node node-yellow" [class.active]="activeNode() === 2" (click)="setActiveNode(2)" (keydown.enter)="setActiveNode(2)" role="button" tabindex="0" aria-label="Zona de reducción">
+            <circle cx="460" cy="235" r="28" class="node-hit" />
             <circle cx="460" cy="235" r="16" class="node-pulse yellow" />
-            <circle cx="460" cy="235" r="8" class="node-core yellow" />
-            <circle cx="460" cy="235" r="3" fill="#ffffff" />
+            <circle cx="460" cy="235" r="10" class="node-core yellow" />
+            <circle cx="460" cy="235" r="3.5" class="node-dot" fill="#ffffff" />
           </g>
         </svg>
 
-        <!-- Floating UI badges on Map -->
-        <span class="map-float-badge flow-badge" style="top: 25%; left: 8%;">Flowing Traffic</span>
-        <span class="map-float-badge hazard-badge" style="top: 75%; left: 45%;">Collision Risk</span>
-        <span class="map-float-badge slow-badge" style="top: 38%; left: 75%;">Slowdown Area</span>
-      </div>
+        <span class="map-float-badge flow-badge" style="top: 22%; left: 6%;">{{ nodes()[3].label }}</span>
+        <span class="map-float-badge hazard-badge" style="top: 72%; left: 42%;">{{ nodes()[1].label }}</span>
+        <span class="map-float-badge slow-badge" style="top: 34%; left: 72%;">{{ nodes()[2].label }}</span>
 
-      <!-- Right: Detailed Risk/Alert Info Panel -->
-      <div class="map-info-panel">
-        <div class="panel-header">
-          <div [class]="'panel-status-tag ' + getActiveNodeData().colorClass">
-            <span class="pulse-dot"></span>
-            {{ getActiveNodeData().status }}
-          </div>
-          <h3 class="panel-node-title">{{ getActiveNodeData().title }}</h3>
-        </div>
-
-        <p class="panel-desc">
-          {{ getActiveNodeData().description }}
-        </p>
-
-        <div class="panel-metrics-grid">
-          <div class="metric-item">
-            <span class="metric-label">Alert Radius</span>
-            <span class="metric-val">{{ getActiveNodeData().radius }}</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Network Latency</span>
-            <span class="metric-val">{{ getActiveNodeData().latency }}</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Confidence Score</span>
-            <span class="metric-val">{{ getActiveNodeData().confidence }}</span>
-          </div>
-        </div>
-
-        <div class="panel-insight-block">
-          <h4 class="insight-title">Safety Action Protocol:</h4>
-          <p class="insight-text">{{ getActiveNodeData().protocol }}</p>
+        <div class="map-hint">
+          <span>👆</span> Haz clic en un nodo para ver los detalles
         </div>
       </div>
+
+      <!-- Right: Detail panel -->
+      @for (node of [getActiveNodeData()]; track node.id) {
+        <div class="map-info-panel panel-fade" [attr.data-status]="node.colorClass">
+          <div class="panel-header">
+            <div [class]="'panel-status-tag ' + node.colorClass">
+              <span class="pulse-dot"></span>
+              {{ node.status }}
+            </div>
+
+            <div class="panel-title-row">
+              <div [class]="'panel-icon ' + node.colorClass">
+                <lucide-icon [img]="node.icon" [size]="22" [strokeWidth]="1.8"></lucide-icon>
+              </div>
+              <div>
+                <h3 class="panel-node-title">{{ node.title }}</h3>
+                <p class="panel-title-hint">{{ node.titleHint }}</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="panel-desc">{{ node.description }}</p>
+
+          <div class="panel-metrics-grid">
+            <div class="metric-item">
+              <div class="metric-icon">
+                <lucide-icon [img]="radioIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
+              </div>
+              <span class="metric-label">Radio de Alerta</span>
+              <span class="metric-val">{{ node.radius }}</span>
+            </div>
+            <div class="metric-item">
+              <div class="metric-icon">
+                <lucide-icon [img]="zapIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
+              </div>
+              <span class="metric-label">Latencia de Red</span>
+              <span class="metric-val">{{ node.latency }}</span>
+            </div>
+            <div class="metric-item">
+              <div class="metric-icon">
+                <lucide-icon [img]="shieldIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
+              </div>
+              <span class="metric-label">Confianza</span>
+              <span class="metric-val">{{ node.confidence }}</span>
+            </div>
+          </div>
+
+          <div class="panel-insight-block">
+            <div class="insight-header">
+              <lucide-icon [img]="protocolIcon" [size]="16" [strokeWidth]="2"></lucide-icon>
+              <h4 class="insight-title">Protocolo de Seguridad</h4>
+            </div>
+            <p class="insight-text">{{ node.protocol }}</p>
+          </div>
+        </div>
+      }
     </div>
   </div>
 </section>

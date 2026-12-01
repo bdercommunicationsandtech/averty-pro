@@ -1,23 +1,24 @@
-import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RegisterForm } from '../../../core/models/register-form.model';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { InputComponent } from '../../../shared/input/input.component';
-import { SocialButtonComponent } from '../../../shared/social-button/social-button.component';
 import { RegisterService } from '../../../core/services/register.service';
+import { ThemeService } from '../../../core/services/theme.service';
+import { LucideAngularModule, Bell, ChartNoAxesColumn, Sparkles } from 'lucide-angular';
 
 @Component({
   selector: 'app-register',
   standalone: true,
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
-    RevealDirective, 
-    ButtonComponent, 
-    InputComponent, 
-    SocialButtonComponent
+    CommonModule,
+    ReactiveFormsModule,
+    RevealDirective,
+    ButtonComponent,
+    InputComponent,
+    LucideAngularModule
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
@@ -25,16 +26,41 @@ import { RegisterService } from '../../../core/services/register.service';
 export class RegisterComponent implements OnInit, OnDestroy {
   private fb = inject(FormBuilder);
   private registerService = inject(RegisterService);
+  private themeService = inject(ThemeService);
   private spotsIntervalId: any = null;
 
   isSubmitting = signal(false);
   submitSuccess = signal(false);
   submitMessage = signal('');
-  spotsRemaining = signal<number>(142);
-  showForm = signal(false);
+  spotsRemaining = signal<number>(89);
+  showForm = signal(true);
+
+  readonly features = [
+    {
+      icon: Bell,
+      title: 'Receive real-time safety alerts',
+      desc: 'Get warnings about hazards, slowdowns, and accidents.'
+    },
+    {
+      icon: ChartNoAxesColumn,
+      title: 'Explore safety insights',
+      desc: 'See the data and impact behind safer roads.'
+    },
+    {
+      icon: Sparkles,
+      title: "Help shape what's next",
+      desc: 'Be part of the early feedback group for new features.'
+    }
+  ];
+
+  phoneMockup = computed(() =>
+    this.themeService.isDark()
+      ? 'assets/mockups/warning oscuro.png'
+      : 'assets/mockups/Warning.png'
+  );
 
   toggleForm() {
-    this.showForm.update(v => !v);
+    this.showForm.update((v) => !v);
   }
 
   registerForm: FormGroup = this.fb.group({
@@ -42,7 +68,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
     lastName: ['', [Validators.required, Validators.minLength(2), Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$')]],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', [Validators.required, Validators.pattern('^\\+\\d{1,4}[\\s\\-()]*\\d{7,15}$')]],
-    website: [''], // honeypot
+    website: [''],
   });
 
   ngOnInit() {

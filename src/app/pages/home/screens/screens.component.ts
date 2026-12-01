@@ -2,7 +2,7 @@ import { Component, signal, computed, AfterViewInit, OnDestroy, ElementRef, inje
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Screen } from '../../../core/interfaces/screen.interface';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
-import { LucideAngularModule, Heart, TriangleAlert, Activity, CarFront } from 'lucide-angular';
+import { LucideAngularModule, Heart, TriangleAlert, Activity, CarFront, Eye, Zap, Shield } from 'lucide-angular';
 import Swiper from 'swiper';
 import { Pagination, EffectCoverflow } from 'swiper/modules';
 import { ThemeService } from '../../../core/services/theme.service';
@@ -23,14 +23,21 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
   carIcon = CarFront;
   activeScreenIndex = signal<number>(0);
 
+  pillars = [
+    { icon: Eye, text: 'Identifica el riesgo' },
+    { icon: Zap, text: 'Te alerta a tiempo' },
+    { icon: Shield, text: 'Te ayuda a prevenir accidentes' }
+  ];
+
   setScreenIndex(index: number) {
     this.activeScreenIndex.set(index);
   }
 
-  screens = computed<Screen[]>(() => {
+  screens = computed<(Screen & { number: string })[]>(() => {
     const isDark = this.themeService.isDark();
     return [
       {
+        number: '01',
         label: 'DEFAULT',
         colorClass: 'color-green',
         icon: Heart,
@@ -39,6 +46,7 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
         delayClass: 'delay-1'
       },
       {
+        number: '02',
         label: 'WARNING',
         colorClass: 'color-caution',
         icon: TriangleAlert,
@@ -47,6 +55,7 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
         delayClass: 'delay-1'
       },
       {
+        number: '03',
         label: 'DANGER',
         colorClass: 'color-red',
         icon: TriangleAlert,
@@ -55,11 +64,12 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
         delayClass: 'delay-2'
       },
       {
+        number: '04',
         label: 'ACCIDENT',
-        colorClass: 'color-black',
+        colorClass: 'color-blue',
         icon: Activity,
         mockup: isDark ? 'assets/mockups/accident oscuro.png' : 'assets/mockups/accident claro.png',
-        desc: 'Accident Alert — Black notification warning of a freeway crash detected 10 miles ahead.',
+        desc: 'Accident Alert — Notification warning of a freeway crash detected ahead on your route.',
         delayClass: 'delay-3'
       }
     ];
@@ -91,7 +101,6 @@ export class ScreensComponent implements AfterViewInit, OnDestroy {
       if (!this.swiperInstance) {
         const container = this.el.nativeElement.querySelector('.swiper');
         if (container) {
-          // Wait for GSAP reveal animations to finish before initializing Swiper
           setTimeout(() => {
             this.swiperInstance = new Swiper(container, {
               modules: [Pagination, EffectCoverflow],

@@ -1,27 +1,27 @@
 import { Component, signal } from '@angular/core';
-import { Step } from '../../../core/interfaces/step.interface';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
-import { CardComponent } from '../../../shared/card/card.component';
-import { LucideAngularModule, CarFront, Zap, ShieldAlert, ShieldCheck } from 'lucide-angular';
+import { LucideAngularModule, CarFront, Zap, ShieldAlert, ShieldCheck, MapPin, Bell } from 'lucide-angular';
 
 @Component({
   selector: 'app-how-it-works',
   standalone: true,
-  imports: [
-    RevealDirective, 
-    CardComponent, 
-    LucideAngularModule
-  ],
+  imports: [RevealDirective, LucideAngularModule],
   templateUrl: './how-it-works.component.html',
   styleUrl: './how-it-works.component.scss'
 })
 export class HowItWorksComponent {
-  steps = signal<any[]>([
+  readonly carIcon = CarFront;
+  readonly bellIcon = Bell;
+  readonly mapPinIcon = MapPin;
+  readonly shieldIcon = ShieldCheck;
+
+  steps = signal([
     {
       number: '01',
       title: 'Vehicle Data',
       description: 'Collects real-time vehicle information from sensors and GPS.',
-      bubble: 'Vehicle\ntraveling\nat 75 mph',
+      bubble: 'Vehicle traveling at 75 mph',
+      bubbleIcon: 'pin',
       colorClass: 'color-blue',
       iconObj: CarFront,
       delayClass: ''
@@ -30,7 +30,8 @@ export class HowItWorksComponent {
       number: '02',
       title: 'Detection',
       description: 'AI detects sudden traffic slowdowns and potential hazards ahead.',
-      bubble: 'Traffic\nslowdown\ndetected',
+      bubble: 'Traffic slowdown detected',
+      bubbleIcon: 'cars',
       colorClass: 'color-yellow',
       iconObj: Zap,
       delayClass: 'delay-1'
@@ -39,7 +40,8 @@ export class HowItWorksComponent {
       number: '03',
       title: 'Alert',
       description: 'Instant warning pushed to all nearby drivers within 1.2 miles.',
-      bubble: 'Warnings\nissued\ninstantly',
+      bubble: 'Warnings issued instantly',
+      bubbleIcon: 'bell',
       colorClass: 'color-orange',
       iconObj: ShieldAlert,
       delayClass: 'delay-15'
@@ -48,7 +50,8 @@ export class HowItWorksComponent {
       number: '04',
       title: 'Prevention',
       description: 'Drivers reduce speed in time. Collision avoided.',
-      bubble: 'Collision\navoided',
+      bubble: 'Collision avoided',
+      bubbleIcon: 'shield',
       colorClass: 'color-green',
       iconObj: ShieldCheck,
       delayClass: 'delay-2'

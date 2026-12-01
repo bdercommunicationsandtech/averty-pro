@@ -1,8 +1,14 @@
-import { Component, signal, AfterViewInit, ElementRef, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Stat } from '../../../core/interfaces/stat.interface';
+import { Component, AfterViewInit, ElementRef, inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
-import { LucideAngularModule, TriangleAlert, Zap, MapPinned, Shield, Clock, CarFront, ChevronLeft, ChevronRight } from 'lucide-angular';
+import {
+  LucideAngularModule,
+  TriangleAlert,
+  Zap,
+  CarFront,
+  Crosshair,
+  Activity
+} from 'lucide-angular';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -19,93 +25,37 @@ if (typeof window !== 'undefined') {
 })
 export class StatsComponent implements AfterViewInit {
   private el = inject(ElementRef);
+  private platformId = inject(PLATFORM_ID);
 
-  readonly mapPinnedIcon = MapPinned;
-  readonly clockIcon = Clock;
-  readonly carFrontIcon = CarFront;
+  readonly activityIcon = Activity;
   readonly alertIcon = TriangleAlert;
-  readonly chevronLeftIcon = ChevronLeft;
-  readonly chevronRightIcon = ChevronRight;
-
-  scrollStats(direction: 'left' | 'right') {
-    const grid = this.el.nativeElement.querySelector('.stats-grid');
-    if (grid) {
-      const card = grid.querySelector('.stat-card');
-      const cardWidth = card ? card.clientWidth : 800;
-      const scrollAmount = direction === 'left' ? -(cardWidth + 48) : (cardWidth + 48);
-      grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  }
-
-  stats = signal<Stat[]>([
-    { 
-      value: '500+', 
-      unit: '', 
-      label: 'Alerts Processed', 
-      description: 'Real-time notifications sent to drivers.', 
-      icon: MapPinned, 
-      progress: 100, 
-      colorClass: 'color-red' 
-    },
-    { 
-      value: '24/7', 
-      unit: '', 
-      label: 'Monitoring', 
-      description: 'Continuous roadway safety scanning.', 
-      icon: Zap, 
-      progress: 100, 
-      colorClass: 'color-blue' 
-    },
-    { 
-      value: '50+', 
-      unit: '', 
-      label: 'Road Incidents Tracked', 
-      description: 'Freeway accidents and sudden slow-downs detected.', 
-      icon: Shield, 
-      progress: 100, 
-      colorClass: 'color-orange' 
-    },
-    { 
-      value: '98', 
-      unit: '%', 
-      label: 'Detection Accuracy', 
-      description: 'Precision in identifying dangerous highway hazards.', 
-      icon: TriangleAlert, 
-      progress: 98, 
-      colorClass: 'color-green' 
-    }
-  ]);
+  readonly carFrontIcon = CarFront;
+  readonly crosshairIcon = Crosshair;
+  readonly zapIcon = Zap;
 
   ngAfterViewInit() {
-    if (typeof window !== 'undefined') {
-      const counters = this.el.nativeElement.querySelectorAll('.stat-counter');
-      counters.forEach((counter: any) => {
-        const target = parseFloat(counter.getAttribute('data-target') || '0');
-        const suffix = counter.getAttribute('data-suffix') || '';
-        const prefix = counter.getAttribute('data-prefix') || '';
-        const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
-        const useComma = counter.getAttribute('data-format') === 'comma';
+    if (!isPlatformBrowser(this.platformId)) return;
 
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 2,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: counter,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
-          },
-          onUpdate: () => {
-            let valueStr = obj.val.toFixed(decimals);
-            if (useComma) {
-              valueStr = Math.floor(obj.val).toLocaleString('en-US');
-            }
-            counter.textContent = `${prefix}${valueStr}${suffix}`;
-          }
-        });
+    const counters = this.el.nativeElement.querySelectorAll('.stat-counter');
+    counters.forEach((counter: HTMLElement) => {
+      const target = parseFloat(counter.getAttribute('data-target') || '0');
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+      const obj = { val: 0 };
+
+      gsap.to(obj, {
+        val: target,
+        duration: 1.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: counter,
+          start: 'top 90%',
+          toggleActions: 'play none none none'
+        },
+        onUpdate: () => {
+          counter.textContent = `${obj.val.toFixed(decimals)}${suffix}`;
+        }
       });
-    }
+    });
   }
 }
-

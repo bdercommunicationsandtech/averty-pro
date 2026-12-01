@@ -6,7 +6,6 @@
     <div class="register-unified-card" appReveal>
       <div class="cta-glow-blob"></div>
 
-      <!-- Close button (X) — visible only when form is open -->
       @if (showForm()) {
         <button class="form-close-btn" (click)="toggleForm()" aria-label="Close form">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
@@ -16,59 +15,57 @@
         </button>
       }
 
-      <!-- CTA Header — always visible -->
       <div class="cta-header" [class.compact]="showForm()">
         <h2 class="register-cta-title">Join the Future of Safer Driving</h2>
         <p class="register-cta-subtitle">Get early access to road-safety intelligence today.</p>
+        <span class="header-accent-line" aria-hidden="true"></span>
 
         @if (!showForm()) {
           <button class="register-cta-action-btn" (click)="toggleForm()">Get Started Free</button>
         }
       </div>
 
-      <!-- Form content — revealed on click -->
       @if (showForm()) {
-        <div class="register-form-reveal">
-          <div class="form-divider"></div>
-
+        <div class="register-form-reveal panel-fade">
           <div class="register-form-layout">
+            <!-- Left: form -->
             <div class="form-side">
               <div class="spots-badge">
                 <span class="pulse-dot"></span>
                 <span class="spots-text">ONLY {{ spotsRemaining() }} BETA SPOTS REMAINING TODAY</span>
               </div>
               <h3 class="register-title">Sign up in seconds</h3>
+
               <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-                
-                <app-input 
-                  id="name" 
-                  label="Name:" 
-                  placeholder="Enter your name" 
+                <app-input
+                  id="name"
+                  label="Name:"
+                  placeholder="Enter your name"
                   [control]="$any(registerForm.get('name'))"
                   [errorMessages]="{ pattern: 'Only letters are allowed' }">
                 </app-input>
 
-                <app-input 
-                  id="lastName" 
-                  label="Last Name:" 
-                  placeholder="Enter your last name" 
+                <app-input
+                  id="lastName"
+                  label="Last Name:"
+                  placeholder="Enter your last name"
                   [control]="$any(registerForm.get('lastName'))"
                   [errorMessages]="{ pattern: 'Only letters are allowed' }">
                 </app-input>
 
-                <app-input 
-                  id="email" 
-                  label="Email:" 
+                <app-input
+                  id="email"
+                  label="Email:"
                   type="email"
-                  placeholder="Enter your email" 
+                  placeholder="Enter your email"
                   [control]="$any(registerForm.get('email'))">
                 </app-input>
 
-                <app-input 
-                  id="phone" 
-                  label="Phone Number:" 
+                <app-input
+                  id="phone"
+                  label="Phone Number:"
                   type="tel"
-                  placeholder="e.g. +52 55 1234 5678" 
+                  placeholder="e.g. +52 55 1234 5678"
                   [control]="$any(registerForm.get('phone'))"
                   [errorMessages]="{ pattern: 'Must include country code (e.g. +52) and valid number' }">
                 </app-input>
@@ -76,12 +73,7 @@
                 <div class="hp" aria-hidden="true">
                   <label>
                     Website
-                    <input
-                      type="text"
-                      formControlName="website"
-                      tabindex="-1"
-                      autocomplete="off"
-                    />
+                    <input type="text" formControlName="website" tabindex="-1" autocomplete="off" />
                   </label>
                 </div>
 
@@ -97,15 +89,33 @@
               </form>
             </div>
 
-            <div class="divider"></div>
+            <!-- Right: phone + features -->
+            <aside class="visual-side">
+              <div class="phone-stage">
+                <div class="phone-glow" aria-hidden="true"></div>
+                <img
+                  class="register-phone"
+                  [src]="phoneMockup()"
+                  alt="Averty alert mockup on smartphone">
+              </div>
 
-            <div class="social-side">
-              <p class="social-heading">Or sign up with</p>
-              <app-social-button provider="google">sign in with Google</app-social-button>
-              <app-social-button provider="apple">sign in with Apple</app-social-button>
-              <app-social-button provider="email">Use my email</app-social-button>
-              <app-button variant="social-outline">Other options</app-button>
-            </div>
+              <div class="features-block">
+                <p class="features-heading">Get early access and be the first to:</p>
+                <ul class="features-list">
+                  @for (feature of features; track feature.title) {
+                    <li class="feature-item">
+                      <div class="feature-icon">
+                        <lucide-icon [img]="feature.icon" [size]="18" [strokeWidth]="2"></lucide-icon>
+                      </div>
+                      <div>
+                        <p class="feature-title">{{ feature.title }}</p>
+                        <p class="feature-desc">{{ feature.desc }}</p>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
       }
