@@ -183,6 +183,15 @@
   animation: mockupFloat 6s ease-in-out infinite alternate;
 }
 
+/* Light mockup is a tighter crop; bump size so it matches dark visual weight */
+:host-context([data-colors-mode="light"]) .phone-mockup {
+  max-width: 600px;
+  max-height: 820px;
+  filter:
+    drop-shadow(10px 22px 32px rgba(20, 40, 90, 0.22))
+    drop-shadow(0 0 28px rgba(80, 116, 255, 0.18));
+}
+
 @keyframes mockupFloat {
   0% { transform: translateY(0); }
   100% { transform: translateY(-16px); }
@@ -347,6 +356,10 @@
 
   .phone-mockup {
     max-width: 460px;
+  }
+
+  :host-context([data-colors-mode="light"]) .phone-mockup {
+    max-width: 540px;
   }
 
   .bubble {

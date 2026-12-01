@@ -39,24 +39,27 @@ export class RegisterComponent implements OnInit, OnDestroy {
     {
       icon: Bell,
       title: 'Receive real-time safety alerts',
-      desc: 'Get warnings about hazards, slowdowns, and accidents.'
+      desc: 'Get warnings about hazards, slowdowns, and accidents.',
+      floatClass: 'bubble-float-1'
     },
     {
       icon: ChartNoAxesColumn,
       title: 'Explore safety insights',
-      desc: 'See the data and impact behind safer roads.'
+      desc: 'See the data and impact behind safer roads.',
+      floatClass: 'bubble-float-2'
     },
     {
       icon: Sparkles,
       title: "Help shape what's next",
-      desc: 'Be part of the early feedback group for new features.'
+      desc: 'Be part of the early feedback group for new features.',
+      floatClass: 'bubble-float-3'
     }
   ];
 
   phoneMockup = computed(() =>
     this.themeService.isDark()
-      ? 'assets/mockups/warning oscuro.png'
-      : 'assets/mockups/Warning.png'
+      ? 'assets/mockups/averty-en.png'
+      : 'assets/mockups/inicio-claro-hero.png'
   );
 
   toggleForm() {

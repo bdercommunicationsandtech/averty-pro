@@ -20,7 +20,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   heroMockup = computed(() => {
     return this.themeService.isDark()
       ? 'assets/mockups/averty-en.png'
-      : 'assets/mockups/inicio claro 2.png';
+      : 'assets/mockups/inicio-claro-hero.png';
   });
   
   private _isDemoModalOpen = false;

@@ -89,31 +89,32 @@
               </form>
             </div>
 
-            <!-- Right: phone + features -->
+            <!-- Right: phone + feature bubbles -->
             <aside class="visual-side">
+              <p class="features-heading">Get early access and be the first to:</p>
+
               <div class="phone-stage">
                 <div class="phone-glow" aria-hidden="true"></div>
+                <div class="orbit-ring" aria-hidden="true"></div>
+
                 <img
                   class="register-phone"
                   [src]="phoneMockup()"
-                  alt="Averty alert mockup on smartphone">
-              </div>
+                  alt="Averty app mockup on smartphone">
 
-              <div class="features-block">
-                <p class="features-heading">Get early access and be the first to:</p>
-                <ul class="features-list">
-                  @for (feature of features; track feature.title) {
-                    <li class="feature-item">
-                      <div class="feature-icon">
+                @for (feature of features; track feature.title) {
+                  <div class="bubble-float" [ngClass]="feature.floatClass">
+                    <div class="bubble">
+                      <div class="bubble-icon">
                         <lucide-icon [img]="feature.icon" [size]="18" [strokeWidth]="2"></lucide-icon>
                       </div>
-                      <div>
-                        <p class="feature-title">{{ feature.title }}</p>
-                        <p class="feature-desc">{{ feature.desc }}</p>
+                      <div class="bubble-copy">
+                        <p class="bubble-title">{{ feature.title }}</p>
+                        <p class="bubble-desc">{{ feature.desc }}</p>
                       </div>
-                    </li>
-                  }
-                </ul>
+                    </div>
+                  </div>
+                }
               </div>
             </aside>
           </div>
